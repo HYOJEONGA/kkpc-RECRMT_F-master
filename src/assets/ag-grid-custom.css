@@ -1,0 +1,285 @@
+/* AG-Grid 커스텀 스타일 */
+
+/* AG-Grid 컨테이너 */
+.ag-grid-container {
+  width: 100%;
+  /* 기존 코드 (고정값) - 백업용 */
+  /* height: 500px; */
+  /* min-height: 300px; */
+  
+  /* 새로운 코드 (동적 사이즈) 
+  height: 400px; min-height: 300px;
+  min-height: 300px;*/
+  
+  width: 100%;
+  height: 100%;          /* ✅ 부모에게 맡긴다 */
+  min-height: 300px;
+
+
+  display: block;
+  position: relative;
+}
+
+/* 테마 변수 설정 */
+.ag-theme-quartz {
+  /* 헤더 스타일 - 연회색 */
+  --ag-header-background-color: #d4d7db;
+  --ag-header-foreground-color: #262626;
+  --ag-header-cell-hover-background-color: #c9cdd0;
+  
+  /* 기본 텍스트 정렬 */
+  --ag-cell-horizontal-padding: 8px;
+  --ag-header-cell-padding: 8px;
+  
+  /* 보더 컬러 */
+  --ag-border-color: #d1d6d9;
+  --ag-secondary-border-color: #999;
+}
+
+/* ===== 헤더 스타일 (최고 우선순위) ===== */
+
+/* 헤더 전체 */
+.ag-theme-quartz .ag-header,
+.ag-theme-quartz .ag-header-viewport,
+.ag-theme-quartz .ag-header-container {
+  background-color: #d4d7db !important;
+}
+
+/* 헤더 행 */
+.ag-theme-quartz .ag-header-row {
+  background-color: #d4d7db !important;
+  height: 40px;
+}
+
+/* 헤더 셀 - 모든 헤더 타입 */
+.ag-theme-quartz .ag-header-cell,
+.ag-theme-quartz .ag-header-group-cell,
+.ag-theme-quartz .ag-header-cell-wrapper {
+  background-color: #d4d7db !important;
+  border-right: 1px solid #999 !important;
+  color: #262626 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.ag-theme-quartz .ag-header-cell:last-child,
+.ag-theme-quartz .ag-header-group-cell:last-child {
+  border-right: none;
+}
+
+/* 헤더 셀 내용 중앙정렬 */
+.ag-theme-quartz .ag-header-cell-text,
+.ag-theme-quartz .ag-header-label {
+  text-align: center !important;
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+  font-weight: 500;
+}
+
+.ag-theme-quartz .ag-header-label-icon {
+  margin: 0 auto !important;
+}
+
+/* ===== 셀 스타일 ===== */
+
+/* 셀 전체 */
+.ag-theme-quartz .ag-cell,
+.ag-theme-quartz .ag-cell-wrapper {
+  border-right: 1px solid #000000 !important;
+  display: flex !important;
+  align-items: center !important;
+  background-color: #ffffff !important;
+  padding: 0 8px !important;
+  /* overflow: visible !important;*/
+}
+
+.ag-theme-quartz .ag-cell:last-child,
+.ag-theme-quartz .ag-cell-wrapper:last-child {
+  border-right: none !important;
+}
+
+/* 셀 값 */
+.ag-theme-quartz .ag-cell-value {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.ag-cell, .ag-full-width-row .ag-cell-wrapper.ag-row-group {
+    border: 1px solid #00000016 !important;
+}
+/* ===== 행 스타일 ===== */
+
+.ag-theme-quartz .ag-row {
+  border-bottom: 1px solid #d1d6d9 !important;
+  height: 35px;
+}
+
+/* 행 배경색 */
+.ag-theme-quartz .ag-row-odd {
+  background-color: #ffffff !important;
+}
+
+.ag-theme-quartz .ag-row-even {
+  background-color: #f9f9f9 !important;
+}
+
+.ag-theme-quartz .ag-row:hover {
+  background-color: #e8f1ff !important;
+}
+
+.ag-theme-quartz .ag-row.ag-row-selected {
+  background-color: #d9e7f1 !important;
+}
+
+/* ===== 그리드 전체 보더 ===== */
+
+.ag-theme-quartz .ag-root {
+  border: 1px solid #999 !important;
+}
+
+/* ===== 동적 스타일 클래스 ===== */
+
+/* Editable 셀 배경 */
+.ag-theme-quartz .ag-cell.ag-cell-editable-bg {
+  background-color: #d9e7f1 !important;
+}
+
+/* 검증됨 셀 배경 */
+.ag-theme-quartz .ag-cell.ag-cell-valided-bg {
+  background-color: #e6f7ff !important;
+}
+
+/* 링크 텍스트 */
+.ag-theme-quartz .ag-cell.ag-cell-link-text {
+  color: #0000ff !important;
+  text-decoration: underline !important;
+  cursor: pointer !important;
+}
+.ag-theme-quartz .ag-root-wrapper {
+  border: 1px solid #d1d6d9 !important;
+}
+.ag-root{
+    border: 1px solid black !important;
+}
+
+
+
+/* 핀 된 컬럼 구분선 */
+.ag-theme-quartz .ag-pinned-left-cols-container,
+.ag-theme-quartz .ag-pinned-right-cols-container {
+  border-right: 1px solid #999 !important;
+}
+/* ===== 행 선택 스타일 ===== */
+
+/* 선택된 행 - 연한 파랑색 */
+.ag-theme-quartz .ag-row-selected {
+  background-color: #e8f4fd !important;
+}
+
+/* 선택된 행의 셀 */
+.ag-theme-quartz .ag-row-selected .ag-cell {
+  background-color: #e8f4fd !important;
+}
+
+/* 선택된 행의 포커스 */
+.ag-theme-quartz .ag-row-selected:focus-visible {
+  outline: none;
+}
+
+/* ===== 순번 컬럼 스타일 ===== */
+
+/* 순번 컬럼 - 센터 정렬 및 굵은 글씨 */
+.ag-theme-quartz [col-id='__rowNum'] {
+  font-weight: bold;
+  text-align: center;
+}
+
+.ag-theme-quartz [col-id='__rowNum'] .ag-cell-value {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== 정렬 아이콘 커스텀 ===== */
+
+/* 기본 정렬 아이콘 숨기기 */
+.ag-theme-quartz .ag-header-icon svg,
+.ag-theme-quartz .ag-header-icon img,
+.ag-theme-quartz [class*="ag-icon-sort"] {
+  display: none !important;
+}
+
+/* 정렬 아이콘 컨테이너 설정 */
+.ag-theme-quartz .ag-header-icon {
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 2px !important;
+}
+
+/* 헤더 라벨 정렬 */
+.ag-theme-quartz .ag-header-label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+}
+
+/* 정렬 상태에 따른 아이콘 표시 */
+
+/* 오름차순 정렬 아이콘 (▲) */
+.ag-theme-quartz .ag-header-cell-sortable[aria-sort="ascending"]::after,
+.ag-theme-quartz .ag-header-group-cell-sortable[aria-sort="ascending"]::after {
+  content: ' ▲';
+  color: #262626;
+  font-size: 13px;
+  font-weight: bold;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* 내림차순 정렬 아이콘 (▼) */
+.ag-theme-quartz .ag-header-cell-sortable[aria-sort="descending"]::after,
+.ag-theme-quartz .ag-header-group-cell-sortable[aria-sort="descending"]::after {
+  content: ' ▼';
+  color: #262626;
+  font-size: 13px;
+  font-weight: bold;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* 대체 정렬 아이콘 표시 (헤더 텍스트에 직접 표시) */
+.ag-theme-quartz .ag-header-cell-text[aria-sort="ascending"]::after,
+.ag-theme-quartz .ag-header-cell-text[aria-sort="descending"]::after {
+  font-size: 13px;
+  font-weight: bold;
+  margin-left: 4px;
+}
+
+.ag-theme-quartz .ag-header-cell-text[aria-sort="ascending"]::after {
+  content: ' ▲';
+  color: #262626;
+}
+
+.ag-theme-quartz .ag-header-cell-text[aria-sort="descending"]::after {
+  content: ' ▼';
+  color: #262626;
+}
+
+/* 정렬 가능한 헤더 호버 효과 */
+.ag-theme-quartz .ag-header-cell-sortable:hover,
+.ag-theme-quartz .ag-header-group-cell-sortable:hover {
+  background-color: #c9cdd0 !important;
+  cursor: pointer;
+}
+
+/* 정렬 컨테이너의 플렉스 설정 */
+.ag-theme-quartz .ag-header-cell-text {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+}

@@ -1,0 +1,1412 @@
+// 카드 섹션
+#app {
+  textarea {
+    resize: none;
+  }
+}
+
+.border-box {
+  @apply shadow mx-auto mb-4;
+}
+.all_width {
+  width: 60%;
+}
+
+select {
+  -ms-overflow-style: scrollbar;
+  -ms-overflow-y: scroll;
+  overflow-y: scroll;
+}
+
+// input focus
+input,
+textarea {
+  &:focus {
+    outline-color: transparent;
+    border-color: @subColor_01;
+  }
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  &:focus {
+    outline: dotted thin !important;
+    border-color: @borderColor_01;
+  }
+}
+
+// 포커스전용 스타일
+.focus_border {
+  border-color: @subColor_01 !important;
+}
+.focus_border_btn {
+  outline: none !important;
+  box-shadow: 0 0 0 1px #2ab6ad;
+}
+
+@responsive {
+  // FormExample.vue 사용 무시
+  .form-box {
+    margin: 0.5rem;
+    width: calc(50% - 1rem);
+    float: left;
+  }
+}
+
+.word_keep {
+  word-break: keep-all;
+}
+
+.frame_box {
+  overflow: hidden;
+  font-family: 'Malgun Gothic';
+}
+.frame_title {
+  color: @blackColor_02;
+  font-size: 15px;
+  height: 34px;
+  line-height: 34px;
+}
+.title_icon {
+  position: relative;
+  padding-left: 10px;
+  display: inline-block;
+  &::before {
+    content: '';
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: @subColor_01;
+    top: calc(29px / 2);
+    left: 0;
+  }
+}
+
+.frame_txt {
+  border: 1px solid @subColor_07;
+  height: 34px;
+  line-height: 34px;
+  padding: 0 10px;
+  &:focus {
+    outline: none;
+    border-color: @subColor_01;
+  }
+}
+
+.frame_txtarea {
+  border: 1px solid @subColor_07;
+  padding: 5px 10px;
+  &:focus {
+    outline: none;
+    border-color: @subColor_01;
+  }
+}
+
+// FormExample.vue 사용 무시
+.frame_chk {
+  border: 1px solid @subColor_07;
+  float: left;
+  margin-top: 7px;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  -o-appearance: none;
+  appearance: none;
+  &:checked::before {
+    display: inline-block;
+    width: 10px;
+    height: 7px;
+    margin-left: 4px;
+    border: solid @blackColor_02;
+    border-width: 0 0 2px 2px;
+    -webkit-transform: rotate(-45deg);
+    content: '';
+    margin-bottom: 2px;
+  }
+  &:focus {
+    // outline: none;
+    border-color: @subColor_01;
+  }
+}
+
+// FormExample.vue 사용 무시
+.frame_lbl_chk {
+  color: @blackColor_02;
+  float: left;
+  padding: 0 10px 0 5px;
+  line-height: 34px;
+}
+
+// FormExample.vue 사용 무시
+.frame_rdo {
+  position: relative;
+  border: 1px solid @subColor_07;
+  float: left;
+  margin-top: 7px;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  -o-appearance: none;
+  appearance: none;
+  border-radius: 50%;
+  &:checked::before {
+    width: 6px;
+    height: 6px;
+    content: '';
+    background: @blackColor_02;
+    border-radius: 50%;
+    position: absolute;
+    top: 6px;
+    left: 6px;
+  }
+  &:focus {
+    outline: none;
+    border-color: @subColor_01;
+  }
+}
+// FormExample.vue 사용 무시
+.frame_lbl_rdo {
+  color: @blackColor_02;
+  float: left;
+  padding: 0 20px 0 5px;
+  line-height: 34px;
+}
+
+.frame_cbo {
+  border: 1px solid @subColor_07;
+  height: 34px;
+  line-height: 34px;
+  min-width: 100px;
+  max-width: 100px;
+  padding: 0 10px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  -o-appearance: none;
+  appearance: none;
+  background: url('./image/icon_arrow_down.png') no-repeat 100% 50%;
+  background-size: 20px;
+  &::-ms-expand {
+    display: none;
+  }
+  &:focus {
+    outline: none;
+    // border-color: @subColor_01;
+  }
+}
+
+.frame_cbo-no_width {
+  border: 1px solid @subColor_07;
+  height: 34px;
+  line-height: 34px;
+  padding: 0 10px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  -o-appearance: none;
+  appearance: none;
+  background: url('./image/icon_arrow_down.png') no-repeat 100% 50%;
+  background-size: 20px;
+  &::-ms-expand {
+    display: none;
+  }
+  &:focus {
+    outline: none;
+    border-color: @subColor_01;
+  }
+}
+
+.frame_cbo_signin {
+  border: 1px solid @subColor_07;
+  height: 34px;
+  padding: 0 10px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  -o-appearance: none;
+  appearance: none;
+  background: url('./image/icon_arrow_down.png') no-repeat 100% 50%;
+  background-size: 20px;
+  &::-ms-expand {
+    display: none;
+  }
+  &:focus {
+    outline: none;
+    border-color: @subColor_01;
+  }
+}
+
+// FormExample.vue 사용 무시
+.el-range-editor.el-input__inner {
+  width: 100%;
+  height: 34px;
+  line-height: 34px;
+  padding: 3px 5px;
+  float: left;
+  border-radius: 0;
+  border: 1px solid @subColor_07;
+  &:focus {
+    outline: none;
+    border-color: @subColor_01 !important;
+  }
+}
+
+.el-date-editor.el-input__inner.date-picker-box {
+  width: 100%;
+}
+
+.el-date-editor.el-input__inner span.el-range-separator {
+  display: inline;
+  line-height: 20px !important;
+}
+
+.el-date-editor {
+  .el-range__icon {
+    line-height: 22px;
+  }
+}
+
+// date-picker 입력 시 달력아이콘
+.el-input__icon {
+  &.el-icon-date {
+    line-height: 22px;
+  }
+  // date-picker 하나 입력 시 'X'버튼 아이콘
+  &.el-icon-circle-close {
+    line-height: 22px;
+  }
+}
+
+// date-picker 두개 입력 시 'X'버튼 아이콘
+.el-input__icon {
+  &.el-range__close-icon {
+    &.el-icon-circle-close {
+      line-height: 22px;
+    }
+  }
+}
+
+// date-picker 아이콘없음
+.working_hours_picker {
+  // input
+  .el-input--prefix {
+    .el-input__inner {
+      padding: 0;
+    }
+  }
+
+  // icon
+  .el-input__prefix {
+    display: none;
+  }
+  .el-input__suffix {
+    right: -2px;
+    .el-input__icon {
+      &.el-icon-circle-close {
+        line-height: 30px;
+      }
+    }
+  }
+}
+
+.justify_flex_end {
+  justify-content: flex-end;
+}
+
+// form style
+// 입력박스
+.uiframe_box,
+.uiframe_box_custom_popup {
+  margin-bottom: 15px;
+  padding: 15px 20px 20px;
+  border: 1px solid @subColor_08;
+
+  // 입력박스 내 타이틀 하단 라인
+  .uiframe_tlt_pnl_line,
+  .uiframe_tlt_pnl_noline {
+    padding-bottom: 5px;
+  }
+
+  .uiframe_tlt_pnl_line {
+    border-bottom: 1px solid @subColor_08;
+  }
+
+  // 입력박스 내 타이틀
+  .uiframe_tlt_pnl {
+    line-height: 26px;
+  }
+
+  // 입력박스 내 컨텐츠 영역
+  .uiframe_cont {
+    .item {
+      margin-right: -9px;
+      margin-left: -9px;
+    }
+  }
+
+  // 입력박스 내 label
+  .uiframe_lbl {
+    color: @blackColor_02;
+    font-family: 'Malgun Gothic';
+    font-size: 12px;
+    line-height: 28px;
+    height: 30px;
+    display: block;
+  }
+  .uiframe_lbl_red {
+    .icon_lbl {
+      &:before {
+        background-color: @subColor_02;
+      }
+    }
+    .title_icon {
+      &:before {
+        background-color: @subColor_02;
+      }
+    }
+  }
+  .icon_lbl {
+    @apply relative inline-block;
+
+    padding-left: 12px;
+
+    &:before {
+      @apply absolute;
+
+      content: '';
+      top: calc(23px / 2);
+      left: 0;
+      width: 5px;
+      height: 5px;
+      background-color: @subColor_01;
+    }
+  }
+}
+
+// 커스텀팝업 전용 스타일
+.uiframe_box_custom_popup {
+  padding: 15px 20px 10px 20px;
+  border: 1px solid @subColor_08;
+}
+
+// uiframe_box 없이 사용할때
+// 입력박스 내 label
+// 입력박스 내 타이틀 하단 라인
+.uiframe_tlt_pnl_line,
+.uiframe_tlt_pnl_noline {
+  padding-bottom: 5px;
+}
+
+.uiframe_tlt_pnl_line {
+  border-bottom: 1px solid @subColor_08;
+}
+
+// 입력박스 내 타이틀
+.uiframe_tlt_pnl {
+  line-height: 26px;
+}
+
+// 입력박스 내 컨텐츠 영역
+.uiframe_cont {
+  .item {
+    margin-right: -9px;
+    margin-left: -9px;
+  }
+}
+
+// 입력박스 내 label
+.uiframe_lbl {
+  color: @blackColor_02;
+  font-family: 'Malgun Gothic';
+  font-size: 14px;
+  line-height: 28px;
+  height: 30px;
+  display: block;
+}
+
+.icon_lbl {
+  @apply relative inline-block;
+
+  padding-left: 15px;
+
+  &:before {
+    @apply absolute;
+
+    content: '';
+    top: 10px;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    background-color: @subColor_01;
+  }
+}
+
+@responsive {
+  .box_border_color {
+    border-color: @subColor_08;
+  }
+  .uiframe_box,
+  .uiframe_box_custom_popup {
+    // 입력박스 내 label
+    // screen lg 또는 md
+    .uiframe_lbl_w {
+      @apply text-left;
+
+      width: 85px;
+      margin-right: 15px;
+      margin-bottom: 1px;
+    }
+
+    // screen sm
+    .uiframe_lbl_w_sm {
+      @apply text-left;
+
+      width: 85px;
+      margin-right: 5px;
+      margin-bottom: 1px;
+    }
+
+    // 입력박스 내 input 너비
+    // screen lg 또는 md
+    .uiframe_txt_w,
+    .uiframe_cbo_w {
+      width: auto;
+      min-width: 190px;
+      max-width: 270px;
+    }
+
+    .uiframe_txtarea_w,
+    .uiframe_full_w {
+      width: calc(100% - 100px);
+    }
+
+    .uiframe_dtp_w {
+      width: 270px;
+      max-width: 270px;
+    }
+
+    // screen sm
+    .uiframe_w_sm {
+      width: calc(100% - 90px);
+    }
+  }
+}
+
+// 필수입력 label 불릿
+.uiframe_lbl_req {
+  .icon_lbl {
+    &:before {
+      background-color: @subColor_02;
+    }
+  }
+}
+
+// 검색입력 label 불릿
+.uiframe_lbl_srch {
+  .icon_lbl {
+    &:before {
+      background-color: @subColor_01;
+    }
+  }
+}
+
+// 입력 요소
+// input, textarea, checkbox, radio, select
+.uiframe_txt,
+.uiframe_txtarea,
+.uiframe_chk,  // 체크박스
+.uiframe_rdo,  // 라디오 박스
+.uiframe_cbo {
+  // 셀렉트
+  border: 1px solid @borderColor_01;
+  color: @blackColor_02;
+  font-family: 'Malgun Gothic';
+  font-size: 12px;
+  background-color: @subColor_09;
+}
+
+// 아이폰 그림자, 보더 라운드 제거
+.frame_cbo,
+.uiframe_txt,
+.uiframe_txtarea,
+.uiframe_cbo {
+  // 셀렉트
+  -webkit-appearance: none;
+  -webkit-border-radius: 0;
+}
+.uiframe_chk {
+  -webkit-border-radius: 0;
+}
+
+.uiframe_txt,
+.uiframe_cbo {
+  height: 30px;
+  padding: 0 10px;
+  line-height: 28px;
+}
+
+.uiframe_txt {
+  &:disabled {
+    background-color: @btnColor_06;
+  }
+}
+
+.frame_cbo,
+.uiframe_cbo {
+  border: 1px solid @borderColor_01;
+  // width: 100px;
+  height: 30px;
+  padding: 0 10px;
+  color: @blackColor_02;
+  font-size: 12px;
+  line-height: 28px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  -o-appearance: none;
+  appearance: none;
+  background: @subColor_09 url('./image/icon_arrow_down_02.png') no-repeat center right 9px;
+  background-size: 10px auto;
+
+  &::-ms-expand {
+    @apply hidden;
+  }
+
+  &:focus {
+    @apply outline-none;
+    border-color: @subColor_01;
+  }
+}
+
+.uiframe_chk,
+.uiframe_rdo {
+  width: 18px;
+  height: 18px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  -o-appearance: none;
+  appearance: none;
+  margin-top: 5px;
+  margin-right: 3px;
+
+  &:focus {
+    // @apply outline-none;
+  }
+
+  &.form_small {
+    width: 16px;
+    height: 16px;
+    margin-top: 7px;
+  }
+}
+
+.uiframe_rdo input:focus ~ label {
+  outline: dotted thin;
+}
+
+.uiframe_chk {
+  &:checked {
+    &:before {
+      @apply absolute;
+
+      content: '';
+      width: 8px;
+      height: 5px;
+      margin-left: 4px;
+      margin-top: 4px;
+      border: solid @blackColor_02;
+      border-width: 0 0 2px 2px;
+      transform: rotate(-45deg);
+      -webkit-transform: rotate(-45deg);
+    }
+  }
+
+  &.form_small {
+    &:checked {
+      &:before {
+        width: 9px;
+        height: 6px;
+        margin-left: 3px;
+        margin-top: 2px;
+      }
+    }
+  }
+}
+
+.uiframe_rdo {
+  border-radius: 50%;
+
+  &:checked {
+    &:before {
+      @apply absolute;
+
+      content: '';
+      top: 4px;
+      left: 4px;
+      width: 8px;
+      height: 8px;
+      background: @blackColor_02;
+      border-radius: 50%;
+    }
+  }
+
+  &.form_small {
+    &:checked {
+      &:before {
+        top: 4px;
+        left: 4px;
+        width: 6px;
+        height: 6px;
+      }
+    }
+  }
+}
+
+.uiframe_lbl_chk,
+.uiframe_lbl_rdo {
+  padding-right: 10px;
+  color: @blackColor_02;
+  font-family: 'Malgun Gothic';
+  font-size: 12px;
+  line-height: 28px;
+  height: 30px;
+}
+
+.uiframe_lbl_rdo {
+  padding-right: 20px;
+}
+
+.uiframe_cbo {
+  padding-right: 23px;
+}
+
+.uiframe_txtarea {
+  padding: 10px;
+  -ms-overflow-style: auto;
+  -webkit-overflow-scrolling: auto;
+  overflow-y: auto;
+  min-height: 100px; // txtarea 최소 높이값 (공통)
+  &.py_1 {
+    @apply py-1;
+  }
+}
+
+// 날짜 입력 영역
+.el-date-editor {
+  &.el-input__inner {
+    &.uiframe_dtp {
+      @apply rounded-none;
+
+      height: 30px;
+      padding: 3px 10px;
+      border-color: @borderColor_01;
+    }
+    .el-input__prefix {
+      .el-input__icon {
+        line-height: 30px;
+      }
+    }
+  }
+
+  .el-range-input {
+    color: @blackColor_02;
+    font-size: 12px;
+    &::before {
+      content: '';
+    }
+    &::after {
+      content: '';
+    }
+  }
+}
+
+.el-date-editor.el-input,
+.el-date-editor.el-input__inner {
+  width: 100%;
+}
+
+// FormExample.vue 사용 무시
+.el-input__inner {
+  height: 30px;
+  line-height: 22px;
+  padding: 3px 5px;
+  float: left;
+  border-radius: 0;
+  border: 1px solid @subColor_07;
+  font-size: 0.857em;
+  text-align: center;
+  color: @blackColor_02;
+  &:focus {
+    outline: none;
+    border-color: @subColor_01;
+  }
+}
+
+// 비활성화
+
+// 셀렉트박스
+.uiframe_cbo {
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    background: rgba(0, 0, 0, 0.1);
+  }
+}
+
+// 인풋 텍스트
+.uiframe_txt {
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    background: rgba(0, 0, 0, 0.1);
+  }
+}
+.input_disabled_clean {
+  background: transparent;
+  cursor: default;
+  border: none;
+  opacity: 1;
+}
+
+.disabled_bg {
+  background: rgba(0, 0, 0, 0.1);
+  opacity: 0.6;
+  input {
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+      background: transparent;
+    }
+  }
+}
+
+// 라벨
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+// 체크박스
+.uiframe_chk {
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    background: rgba(0, 0, 0, 0.1);
+  }
+}
+
+// 라디오
+.uiframe_rdo {
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    background: rgba(0, 0, 0, 0.1);
+  }
+}
+
+// 데이터피커
+// 입력폼 두개
+.el-range-editor,
+.el-date-editor {
+  &.is-disabled {
+    background: rgba(0, 0, 0, 0.1);
+    opacity: 0.6;
+    input {
+      background: transparent;
+      color: @blackColor_02;
+    }
+  }
+  &.opacity_1_disabled {
+    opacity: 0.8;
+  }
+}
+.el-input {
+  &.is-disabled {
+    .el-input__inner {
+      background: transparent;
+      color: #212325;
+    }
+  }
+}
+
+// 데이터피커 주말 날짜 색 변경
+.el-date-table {
+  .el-date-table__row {
+    td {
+      &:nth-child(1) {
+        &.available {
+          color: @mainColor01;
+          &:hover {
+            color: #409eff;
+          }
+        }
+        &.prev-month {
+          @apply text-red-300;
+        }
+        &.next-month {
+          @apply text-red-300;
+        }
+      }
+      &:nth-child(7) {
+        &.available {
+          color: @mainColor01;
+          &:hover {
+            color: #409eff;
+          }
+        }
+        &.prev-month {
+          @apply text-red-300;
+        }
+        &.next-month {
+          @apply text-red-300;
+        }
+      }
+    }
+  }
+}
+
+// 월요일처음
+.date_monday_first {
+  .el-date-table {
+    .el-date-table__row {
+      td {
+        &:nth-child(1) {
+          &.available {
+            color: @textColor_06;
+            &:hover {
+              color: @textColor_06;
+            }
+          }
+          &.prev-month {
+            color: @textColor_07;
+          }
+          &.next-month {
+            color: @textColor_07;
+          }
+        }
+        &:nth-child(6) {
+          &.available {
+            color: @mainColor01;
+            &:hover {
+              color: @mainColor01;
+            }
+          }
+          &.prev-month {
+            @apply text-red-300;
+          }
+          &.next-month {
+            @apply text-red-300;
+          }
+        }
+        &:nth-child(7) {
+          &.available {
+            color: @mainColor01;
+            &:hover {
+              color: @mainColor01;
+            }
+          }
+          &.prev-month {
+            @apply text-red-300;
+          }
+          &.next-month {
+            @apply text-red-300;
+          }
+        }
+      }
+    }
+  }
+}
+
+// 타임 피커
+// 테이블안에 아이콘없을때
+.table_basic {
+  tbody {
+    td {
+      &.el_time_no_icon {
+        .el-input--prefix {
+          .el-input__inner {
+            height: 2rem;
+            line-height: 1.5;
+            padding: 0px;
+            padding-right: 4px;
+            text-align: center;
+          }
+          // 시계 아이콘
+          .el-input__prefix {
+            display: none;
+          }
+        }
+        // X 버튼
+        .el-input__icon {
+          position: relative;
+          text-align: right;
+          // cursor: pointer;
+          &::before {
+            position: absolute;
+            top: -2px;
+            left: 16px;
+            font-size: 12px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// 타임피커 시간선택셀렉트 가로값
+// el-element inline style로 들어가서 important 필요
+.el-picker-panel {
+  &.time-select {
+    &.el-popper {
+      width: 70px !important;
+      text-align: center;
+    }
+  }
+}
+
+// 피커 아이콘없을때
+.el_no_icon {
+  position: relative;
+  // 데이터피커
+  .el-input__icon {
+    &.el-range__icon {
+      &.el-icon-date {
+        display: none;
+      }
+    }
+    &.el-range__close-icon {
+      position: absolute;
+      width: 14px;
+      top: 0%;
+      right: 2px;
+    }
+  }
+  .el-range-input {
+    width: 100%;
+  }
+  .el-range-separator {
+    padding: 0;
+  }
+  // 타임피커
+  .el-input__inner {
+    padding: 0 15px;
+  }
+  .el-input__prefix {
+    display: none;
+  }
+}
+
+// 타임피커 패딩
+.time_pickier_p {
+  .el-input--prefix {
+    .el-input__inner {
+      padding: 0 15px 0 20px;
+    }
+  }
+}
+
+// 텍스테리아
+.uiframe_txtarea {
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    background: rgba(0, 0, 0, 0.1);
+  }
+}
+
+// 탭 스크롤 높이 지정
+.tab_h_40 {
+  height: 40px;
+}
+
+.tab_mt_10 {
+  margin-top: -10px;
+}
+
+// jstree 박스
+// uiframe_box에서 padding 변형
+.jstree_box {
+  padding-left: 7px;
+  border: 1px solid @subColor_08;
+}
+// 파일선택 스타일
+.file_box {
+  .uiframe_txt {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-wrap: normal;
+    overflow: hidden;
+    &:disabled {
+      cursor: auto;
+      background: @subColor_09;
+    }
+  }
+  .file_btn {
+    line-height: 24px;
+  }
+  input[type='file'] {
+    clip: rect(0, 0, 0, 0);
+  }
+  .file_tag {
+    margin-top: 2px;
+    // max-width: 840px;
+    max-width: 100%;
+    &:last-child {
+      margin-right: 0px;
+    }
+    .file_name {
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      word-wrap: normal;
+      overflow: hidden;
+      // max-width: 790px;
+    }
+    i {
+      top: 5px;
+      line-height: 14px !important;
+    }
+  }
+}
+.file_btn {
+  position: relative;
+  line-height: 24px;
+  input[type='file'] {
+    clip: rect(0, 0, 0, 0);
+  }
+}
+
+.file_btn_disabled {
+  border-color: #d4dce4;
+  background: #eff3f6;
+  color: #9ca2a7;
+  cursor: not-allowed;
+  &:hover {
+    border-color: #d4dce4;
+    background: #eff3f6;
+    color: #9ca2a7;
+    cursor: not-allowed;
+  }
+}
+
+// 셀렉트페이지 multselect
+// 셀렉트 전체
+.multiselect {
+  min-height: 34px !important;
+  height: 34px;
+  &.multiselect--active {
+    font-size: 1rem;
+    line-height: 34px;
+    background: #fff;
+    .multiselect__select {
+      transform: rotate(0deg);
+    }
+    &:focus {
+    }
+  }
+  &.multiselect--disabled {
+    min-height: 34px;
+  }
+  // 화살표
+  .multiselect__select {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    &:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 27px;
+      height: 32px;
+      margin: 0;
+      border: 0;
+      background: @subColor_09 url('./image/icon_arrow_down_02.png') no-repeat center right 9px;
+      background-size: 10px auto;
+    }
+  }
+  // 텍스트부분
+  .multiselect__tags {
+    height: 34px;
+    min-height: 34px;
+    line-height: 30px;
+    padding-top: 0;
+    padding-right: 27px;
+    border-radius: 0;
+    // border-color: #d3dbe3;
+    border-color: @btnColor_02;
+    .multiselect__spinner {
+      // 화살표 부분 로딩
+      height: 32px;
+      &::before,
+      &::after {
+        border-color: @mainColor01 transparent transparent;
+      }
+    }
+    .multiselect__input,
+    .multiselect__single {
+      // 검색영역
+      margin: 0;
+      padding: 0;
+      line-height: 32px;
+      min-height: 32px;
+      font-size: 1rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      word-wrap: normal;
+      overflow: hidden;
+    }
+    // 검색 텍스트
+    .multiselect__placeholder {
+      margin: 0;
+      padding: 0;
+      font-size: 1rem;
+    }
+  }
+  // 드롭다운 부분
+  .multiselect__content-wrapper {
+    border-radius: 0;
+    z-index: 9999;
+    // 스크롤 바
+    scrollbar-3dlight-color: #efefef;
+    scrollbar-arrow-color: #dfdfdf;
+    scrollbar-base-color: #efefef;
+    scrollbar-face-color: #dfdfdf;
+    scrollbar-track-color: #efefef;
+    scrollbar-darkshadow-color: #efefef;
+    scrollbar-highlight-color: #efefef;
+    scrollbar-shadow-color: #efefef;
+    &::-webkit-scrollbar {
+      // 스크롤 바 영역 전체
+      width: 5px;
+      height: 8px;
+      border: none;
+    }
+    &::-webkit-scrollbar-button:start:decrement,
+    &::-webkit-scrollbar-button:end:increment {
+      height: 5px;
+    }
+    &::-webkit-scrollbar-track {
+      // 화살표를 제외한 몸통 부분
+      background: #fff;
+    }
+    &::-webkit-scrollbar-thumb {
+      // 몸통 부분에서 실제 움직이는 부분
+      height: 50px;
+      width: 50px;
+      -webkit-border-radius: 5px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.15);
+    }
+    .multiselect__content {
+      width: inherit;
+      .multiselect__element {
+        .multiselect__option {
+          min-height: 30px;
+          height: 30px;
+          line-height: 30px;
+          padding: 0 12px;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          word-wrap: normal;
+          overflow: hidden;
+          &.multiselect__option--highlight {
+            // 마우스 오버
+            background: @subColor_08;
+            color: #000;
+          }
+          &:after {
+            line-height: 30px;
+            padding-left: 10px;
+            background: @subColor_08;
+            color: @subColor_04;
+          }
+        }
+      }
+    }
+  }
+}
+// 멀티셀렉트 비활성화
+.multiselect {
+  &.multiselect--disabled {
+    .multiselect__select {
+      &::before {
+        content: none;
+      }
+    }
+    .multiselect__tags {
+      // background: rgba(0, 0, 0, 0.1);
+      background: #e6e6e6;
+      span {
+        background: #e6e6e6;
+      }
+    }
+  }
+}
+// 멀티셀렉트 'X'버튼
+.hiwayframe_txt {
+  &.hiwayframe_multiselect {
+    overflow: inherit;
+  }
+  .multiselect {
+    min-height: 32px !important;
+    height: 32px;
+    .multiselect__tags {
+      border: none;
+      height: 32px;
+      min-height: 32px;
+    }
+    .multiselect__select {
+      &::before {
+        top: -1px;
+        right: -3px;
+      }
+    }
+  }
+}
+
+// 테이블 input 라인있는 경우(높이값 수정)
+.uiframe_txt_02 {
+  @apply h-8 leading-normal;
+
+  margin-top: calc(2px / 2);
+}
+.retrieve_disabled {
+  &:disabled {
+    cursor: text;
+    opacity: 1;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: #4e4e4e;
+  }
+  &.el-input {
+    &.is-disabled {
+      .el-input__inner {
+        cursor: text;
+        opacity: 1;
+        border: 0;
+        background: @subColor_09;
+      }
+    }
+  }
+  // input type="number" 버튼 없애기
+  &.input_number_no_spin {
+    &::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+}
+
+// 100% - label(w-40)
+@responsive {
+  .input_content_w_10rem {
+    // w-40
+    width: calc(100% - 10rem);
+  }
+  .input_content_w_8rem {
+    // w-32
+    width: calc(100% - 8rem);
+  }
+  .input_content_w_6rem {
+    // w-24
+    width: calc(100% - 6rem);
+  }
+  .input_content_w_16rem {
+    // w-64
+    width: calc(100% - 16rem);
+  }
+}
+
+// 자간
+.letter_spacing_1em {
+  letter-spacing: -0.1em;
+}
+
+// tui-editor
+.disabled {
+  .te-ww-container {
+    background: rgba(0, 0, 0, 0.1);
+  }
+}
+
+// 뷰어 스타일
+.viewer_box {
+  padding: 0 10px;
+  border: 1px solid #d3dbe3;
+  line-height: 28px;
+  font-family: 'Malgun Gothic';
+  font-size: 12px;
+}
+
+.table_basic {
+  .link_style {
+    @apply underline text-blue-600 cursor-pointer;
+  }
+}
+
+.h_94 {
+  height: 94%;
+}
+
+// tui-color-picker
+.tui-popup-wrapper {
+  &.tui-popup-color {
+    .tui-popup-body {
+      .tui-colorpicker-container {
+        @apply relative;
+        .tui-colorpicker-palette-container {
+          // 컬러 팔레트 영역
+          .tui-colorpicker-clearfix {
+            .tui-colorpicker-palette-hex {
+              @apply border-r-0 text-center;
+
+              padding: 3px;
+            }
+            .tui-colorpicker-palette-preview {
+              @apply block;
+
+              width: 50px;
+              height: 30px;
+            }
+          }
+        }
+      }
+    }
+    .te-apply-button {
+      // 확인버튼
+      @apply m-0;
+
+      height: 30px;
+      top: 54px;
+      border: 1px solid #e1e1e1;
+      &:hover {
+        border-color: #b9b6b6;
+      }
+    }
+  }
+}
+
+// editor viewer 안에 테이블 헤더 날리기
+.table_thead_none {
+  .tui-editor-contents {
+    table {
+      thead {
+        display: none;
+      }
+    }
+  }
+}

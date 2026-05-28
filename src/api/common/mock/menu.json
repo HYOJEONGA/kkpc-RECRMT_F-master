@@ -1,0 +1,626 @@
+[
+  {
+    "href": "/dashboard",
+    "menu_id": "Dashboard",
+    "prnt_menu_id": "#",
+    "menulevel": 1,
+    "sort": 0,
+    "title": "대시보드",
+    "title_eng": "Dashboard"
+  },
+  {
+    "href": "/example",
+    "menu_id": "exampleRoot",
+    "prnt_menu_id": "#",
+    "menulevel": 1,
+    "sort": 1,
+    "title": "예제",
+    "title_eng": "Examples"
+  },
+  {
+    "href": "/example/poc",
+    "menu_id": "PoC",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 0,
+    "title": "기능 점검",
+    "title_eng": "PoC"
+  },
+  {
+    "href": "/example/poc/form-validation",
+    "menu_id": "FormValidation",
+    "prnt_menu_id": "PoC",
+    "menulevel": 3,
+    "sort": 0,
+    "title": "Form Validation",
+    "title_eng": "Form Validation"
+  },
+  {
+    "href": "/example/poc/pdf",
+    "menu_id": "Pdf",
+    "prnt_menu_id": "PoC",
+    "menulevel": 3,
+    "sort": 1,
+    "title": "PDF.js 샘플",
+    "title_eng": "PDF.js Sample"
+  },
+  {
+    "href": "/example/poc/window-message",
+    "menu_id": "WindowMessage",
+    "prnt_menu_id": "PoC",
+    "menulevel": 3,
+    "sort": 2,
+    "title": "윈도우 팝업 메시징",
+    "title_eng": "Window Popup messaging"
+  },
+  {
+    "href": "/example/layout-grid",
+    "menu_id": "LayoutGrid",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 0,
+    "title": "레이아웃 그리드 및 반응형 샘플",
+    "title_eng": "Layout Grid & Responsive Example"
+  },
+  {
+    "href": "/example/buttonset",
+    "menu_id": "buttonExample",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 1,
+    "title": "버튼 샘플",
+    "title_eng": "Button Example"
+  },
+  {
+    "href": "/example/echart-example",
+    "menu_id": "EchartExample",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 2,
+    "title": "Echart 샘플",
+    "title_eng": "Echart Example"
+  },
+  {
+    "href": "/example/table",
+    "menu_id": "Table",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 3,
+    "title": "테이블 샘플",
+    "title_eng": "Table Example"
+  },
+  {
+    "href": "/example/popup",
+    "menu_id": "Popup",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 4,
+    "title": "팝업 샘플",
+    "title_eng": "PopUp Example"
+  },
+  {
+    "href": "/example/form",
+    "menu_id": "Form",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 5,
+    "title": "Form 샘플",
+    "title_eng": "Form Example"
+  },
+  {
+    "href": "/example/icon",
+    "menu_id": "Icon",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 6,
+    "title": "아이콘 샘플",
+    "title_eng": "Icon Example"
+  },
+  {
+    "href": "/not-found",
+    "menu_id": "NotFoundExample",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 7,
+    "title": "404",
+    "title_eng": "404"
+  },
+  {
+    "href": "/example/common-board",
+    "menu_id": "CommonBoard",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 8,
+    "title": "게시판",
+    "title_eng": "Board"
+  },
+  {
+    "href": "/example/grids",
+    "menu_id": "grids",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 9,
+    "title": "Grid",
+    "title_eng": "Grid"
+  },
+  {
+    "href": "/grids/tui-grid",
+    "menu_id": "TuiGrid",
+    "prnt_menu_id": "grids",
+    "menulevel": 3,
+    "sort": 0,
+    "title": "TUI Grid 샘플",
+    "title_eng": "TUI Grid Example"
+  },
+  {
+    "href": "/grids/tui-grid-responsive",
+    "menu_id": "TuiGridResponsive",
+    "prnt_menu_id": "grids",
+    "menulevel": 3,
+    "sort": 1,
+    "title": "TUI Grid 반응형 샘플",
+    "title_eng": "TUI Grid Responsive Example"
+  },
+  {
+    "href": "/grids/vue-data-tables",
+    "menu_id": "VueDataTables",
+    "prnt_menu_id": "grids",
+    "menulevel": 3,
+    "sort": 2,
+    "title": "vue-data-tables 샘플",
+    "title_eng": "VueDataTables Example"
+  },
+  {
+    "href": "/grids/vue-data-tables-upgrade",
+    "menu_id": "VueDataTablesUpgrade",
+    "prnt_menu_id": "grids",
+    "menulevel": 3,
+    "sort": 3,
+    "title": "vue-data-tables 업그레이드 샘플",
+    "title_eng": "VueDataTables Upgrade Example"
+  },
+  {
+    "href": "/grids/element-ui-table-component",
+    "menu_id": "ElementUITableComponentExample",
+    "prnt_menu_id": "grids",
+    "menulevel": 3,
+    "sort": 4,
+    "title": "Element-UI Table 컴포넌트 샘플",
+    "title_eng": "Element-UI Table Component Sample"
+  },
+  {
+    "href": "/example/dashboards",
+    "menu_id": "Dashboards",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 10,
+    "title": "대시보드",
+    "title_eng": "Dashboards"
+  },
+  {
+    "href": "/dashboard/dashboard-1",
+    "menu_id": "Dashboard1",
+    "prnt_menu_id": "Dashboards",
+    "menulevel": 3,
+    "sort": 0,
+    "title": "대시보드 타입 1",
+    "title_eng": "Dashboard Type 1"
+  },
+  {
+    "href": "/dashboard/dashboard-2",
+    "menu_id": "Dashboard2",
+    "prnt_menu_id": "Dashboards",
+    "menulevel": 3,
+    "sort": 1,
+    "title": "대시보드 타입 2",
+    "title_eng": "Dashboard Type 2"
+  },
+  {
+    "href": "/dashboard/dashboard-3",
+    "menu_id": "Dashboard3",
+    "prnt_menu_id": "Dashboards",
+    "menulevel": 3,
+    "sort": 1,
+    "title": "대시보드 타입 3",
+    "title_eng": "Dashboard Type 3"
+  },
+  {
+    "href": "/example/web-editor",
+    "menu_id": "WebEditor",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 11,
+    "title": "웹 에디터",
+    "title_eng": "Web Editor"
+  },
+  {
+    "href": "/example/web-socket",
+    "menu_id": "WebSocketExample",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 12,
+    "title": "웹소켓 샘플",
+    "title_eng": "Web Socket"
+  },
+  {
+    "href": "/example/dashboard-by-user",
+    "menu_id": "DashboardByUser",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 13,
+    "title": "대시보드 개인화",
+    "title_eng": "Dashboard By User"
+  },
+  {
+    "href": "/example/iframe-example",
+    "menu_id": "IframeExample",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 14,
+    "title": "아이프레임 샘플",
+    "title_eng": "Iframe"
+  },
+  {
+    "href": "/example/video-overlay",
+    "menu_id": "VideoOverlay",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 15,
+    "title": "미디어 영상 인식",
+    "title_eng": "Video overlay"
+  },
+  {
+    "href": "/example/screenshot",
+    "menu_id": "Screenshot",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 16,
+    "title": "스크린샷 다운로드",
+    "title_eng": "Screenshot"
+  },
+  {
+    "href": "/example/signpad-example",
+    "menu_id": "SignpadExample",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 17,
+    "title": "사인패드 예제",
+    "title_eng": "Signpad"
+  },
+  {
+    "href": "/example/select-example",
+    "menu_id": "SelectExample",
+    "prnt_menu_id": "exampleRoot",
+    "menulevel": 2,
+    "sort": 14,
+    "title": "Select 샘플",
+    "title_eng": "Select"
+  },
+  {
+    "href": "/sample",
+    "menu_id": "sample",
+    "prnt_menu_id": "#",
+    "menulevel": 1,
+    "sort": 2,
+    "title": "샘플",
+    "title_eng": "Sample"
+  },
+  {
+    "href": "/sample/input-grid",
+    "menu_id": "InputGrid",
+    "prnt_menu_id": "sample",
+    "menulevel": 2,
+    "sort": 0,
+    "title": "업무관리 샘플 1",
+    "title_eng": "Work management Sample 1"
+  },
+  {
+    "href": "/sample/mp-item-management",
+    "menu_id": "MpItemManagement",
+    "prnt_menu_id": "sample",
+    "menulevel": 2,
+    "sort": 1,
+    "title": "업무관리 샘플 2",
+    "title_eng": "Work management Sample 2"
+  },
+  {
+    "href": "/sample/grid3ea",
+    "menu_id": "Grid3ea",
+    "prnt_menu_id": "sample",
+    "menulevel": 2,
+    "sort": 2,
+    "title": "업무관리 샘플 3",
+    "title_eng": "Work management Sample 3"
+  },
+  {
+    "href": "/sample/template-ext",
+    "menu_id": "TemplateExt",
+    "prnt_menu_id": "sample",
+    "menulevel": 2,
+    "sort": 3,
+    "title": "업무관리 샘플 4",
+    "title_eng": "Work management Sample 4"
+  },
+  {
+    "href": "/sample/grid1-tree1",
+    "menu_id": "Grid1eaTree1ea",
+    "prnt_menu_id": "sample",
+    "menulevel": 2,
+    "sort": 4,
+    "title": "업무관리 샘플 5",
+    "title_eng": "Work management Sample 5"
+  },
+  {
+    "href": "/sample/tuigrid-user-mgr",
+    "menu_id": "TuiGridUserMgr",
+    "prnt_menu_id": "sample",
+    "menulevel": 2,
+    "sort": 5,
+    "title": "업무관리 샘플 6",
+    "title_eng": "Work management Sample 6"
+  },
+  {
+    "href": "/sample/search-template1",
+    "menu_id": "SearchTemplate1",
+    "prnt_menu_id": "sample",
+    "menulevel": 2,
+    "sort": 6,
+    "title": "업무관리 샘플 7",
+    "title_eng": "Work management Sample 7"
+  },
+  {
+    "href": "/asset/regist",
+    "menu_id": "asset",
+    "prnt_menu_id": "sample",
+    "menulevel": 2,
+    "sort": 7,
+    "title": "자산관리 샘플",
+    "title_eng": "Asset Management Sample"
+  },
+  {
+    "href": "/asset/regist",
+    "menu_id": "AssetManagementRegist",
+    "prnt_menu_id": "asset",
+    "menulevel": 2,
+    "sort": 1,
+    "title": "자산 등록 샘플",
+    "title_eng": "Asset Regist Sample"
+  },
+  {
+    "href": "/asset/status-register-tab",
+    "menu_id": "StatusRegisterTab",
+    "prnt_menu_id": "asset",
+    "menulevel": 2,
+    "sort": 2,
+    "title": "자산 정보 샘플",
+    "title_eng": "Asset Information Sample"
+  },
+  {
+    "href": "/asset/properties-detail",
+    "menu_id": "AssetPropertiesDetail",
+    "prnt_menu_id": "asset",
+    "menulevel": 2,
+    "sort": 3,
+    "title": "자산 상세 샘플",
+    "title_eng": "Asset Detail Sample"
+  },
+  {
+    "href": "/asset/kpis",
+    "menu_id": "AssetKpis",
+    "prnt_menu_id": "asset",
+    "menulevel": 2,
+    "sort": 4,
+    "title": "자산 KPI 샘플",
+    "title_eng": "Asset KPI Sample"
+  },
+
+  {
+    "href": "/manager",
+    "menu_id": "Manager",
+    "prnt_menu_id": "#",
+    "menulevel": 1,
+    "sort": 3,
+    "title": "관리",
+    "title_eng": "Management"
+  },
+  {
+    "href": "/manager/menu",
+    "menu_id": "ManagerMenu",
+    "prnt_menu_id": "Manager",
+    "menulevel": 2,
+    "sort": 0,
+    "title": "메뉴 관리",
+    "title_eng": "Menu Management"
+  },
+  {
+    "href": "/manager/user",
+    "menu_id": "ManagerUser",
+    "prnt_menu_id": "Manager",
+    "menulevel": 2,
+    "sort": 1,
+    "title": "사용자 관리",
+    "title_eng": "User Management"
+  },
+  {
+    "href": "/manager/auth",
+    "menu_id": "ManagerAuth",
+    "prnt_menu_id": "Manager",
+    "menulevel": 2,
+    "sort": 2,
+    "title": "권한 관리",
+    "title_eng": "Auth Management"
+  },
+  {
+    "href": "/manager/auth/group",
+    "menu_id": "ManagerGroupAuth",
+    "prnt_menu_id": "ManagerAuth",
+    "menulevel": 3,
+    "sort": 0,
+    "title": "그룹 관리",
+    "title_eng": "Group Management"
+  },
+  {
+    "href": "/manager/auth/menu-group",
+    "menu_id": "ManagerMenuGroupAuth",
+    "prnt_menu_id": "ManagerAuth",
+    "menulevel": 3,
+    "sort": 1,
+    "title": "메뉴 그룹 관리",
+    "title_eng": "Menu Group Management"
+  },
+  {
+    "href": "/manager/auth/user-group",
+    "menu_id": "ManagerUserGroupAuth",
+    "prnt_menu_id": "ManagerAuth",
+    "menulevel": 3,
+    "sort": 2,
+    "title": "사용자 그룹 관리",
+    "title_eng": "User Group Management"
+  },
+  {
+    "href": "/manager/language-change",
+    "menu_id": "LanguageChange",
+    "prnt_menu_id": "Manager",
+    "menulevel": 2,
+    "sort": 3,
+    "title": "i18n 관리",
+    "title_eng": "i18n Management"
+  },
+  {
+    "href": "/manager/common-code-management",
+    "menu_id": "CommonCodeManagement",
+    "prnt_menu_id": "Manager",
+    "menulevel": 2,
+    "sort": 3,
+    "title": "공통코드 관리",
+    "title_eng": "Auth Management"
+  },
+  {
+    "href": "/ess",
+    "menu_id": "ess",
+    "prnt_menu_id": "#",
+    "menulevel": 1,
+    "sort": 5,
+    "title": "ESS",
+    "title_eng": "ESS"
+  },
+  {
+    "href": "/ess/kkpc-dashboard",
+    "menu_id": "KkpcDashboard",
+    "prnt_menu_id": "ess",
+    "menulevel": 2,
+    "sort": 1,
+    "title": "ESS 홈",
+    "title_eng": "ESS Home"
+  },
+  {
+    "href": "/ess/personal",
+    "menu_id": "Personal",
+    "prnt_menu_id": "ess",
+    "menulevel": 2,
+    "sort": 2,
+    "title": "인사",
+    "title_eng": "personal"
+  },
+  {
+    "href": "/ess/basic-information",
+    "menu_id": "BasicInformation",
+    "prnt_menu_id": "Personal",
+    "menulevel": 3,
+    "sort": 0,
+    "title": "기본정보",
+    "title_eng": "Personal Information"
+  },
+  {
+    "href": "/ess/personal-details",
+    "menu_id": "PersonalDetails",
+    "prnt_menu_id": "Personal",
+    "menulevel": 3,
+    "sort": 1,
+    "title": "개인상세정보",
+    "title_eng": "Personal Details"
+  },
+  {
+    "href": "/ess/personnel-application",
+    "menu_id": "PersonnelApplication",
+    "prnt_menu_id": "Personal",
+    "menulevel": 3,
+    "sort": 2,
+    "title": "인감신청",
+    "title_eng": "Personnel Application"
+  },
+  {
+    "href": "/ess/application-proof",
+    "menu_id": "ApplicationProof",
+    "prnt_menu_id": "Personal",
+    "menulevel": 3,
+    "sort": 3,
+    "title": "제증명신청",
+    "title_eng": "Application Proof"
+  },
+  {
+    "href": "/ess/salary",
+    "menu_id": "Salary",
+    "prnt_menu_id": "ess",
+    "menulevel": 2,
+    "sort": 3,
+    "title": "급여",
+    "title_eng": "Salary"
+  },
+  {
+    "href": "/ess/wage-details",
+    "menu_id": "WageDetails",
+    "prnt_menu_id": "Salary",
+    "menulevel": 3,
+    "sort": 0,
+    "title": "급여내역",
+    "title_eng": "Wage Details"
+  },
+  {
+    "href": "/ess/annual-contract",
+    "menu_id": "AnnualContract",
+    "prnt_menu_id": "Salary",
+    "menulevel": 3,
+    "sort": 1,
+    "title": "연봉계약서",
+    "title_eng": "Annual Contract"
+  },
+  {
+    "href": "/ess/absenteeism-tardiness-application",
+    "menu_id": "AbsenteeismTardinessApplication",
+    "prnt_menu_id": "ess",
+    "menulevel": 2,
+    "sort": 4,
+    "title": "근태신청",
+    "title_eng": "Absenteeism Tardiness Application"
+  },
+  {
+    "href": "/mss",
+    "menu_id": "mss",
+    "prnt_menu_id": "#",
+    "menulevel": 1,
+    "sort": 6,
+    "title": "MSS",
+    "title_eng": "MSS"
+  },
+  {
+    "href": "/mss/Personal",
+    "menu_id": "MssPersonal",
+    "prnt_menu_id": "mss",
+    "menulevel": 2,
+    "sort": 1,
+    "title": "인사",
+    "title_eng": "personal",
+    "showOrg": "Y"
+  },
+  {
+    "href": "/mss/personal-information-team",
+    "menu_id": "personalInformationTeam",
+    "prnt_menu_id": "MssPersonal",
+    "menulevel": 3,
+    "sort": 0,
+    "title": "팀원인사정보",
+    "title_eng": "personal Information Team",
+    "showOrg": "Y"
+  }
+]

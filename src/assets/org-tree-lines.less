@@ -1,0 +1,43 @@
+/**
+ * 조직도 트리 — 부서·사원 계층에 세로/가로 가이드선(연결선) 표시
+ *
+ * 사용법: 최상위 ul 에 다음 클래스를 함께 부여
+ *   class="tpl-tree-root tpl-org-tree tpl-org-tree--lined"
+ * 하위 구조는 템플릿과 동일하게 tpl-tree-child > li > .tpl-tree-node 유지
+ *
+ * 원리: 자식 ul 왼쪽에 세로선(border-left), 각 사원 li 에 가로선(::before)으로 트리 분기 표현
+ */
+
+@org-tree-line-color: #94a3b8;
+
+ul.tpl-tree-root.tpl-org-tree.tpl-org-tree--lined {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 부서 아래 사원 목록 — 세로 가이드선 */
+ul.tpl-tree-root.tpl-org-tree.tpl-org-tree--lined .tpl-tree-child {
+  list-style: none;
+  margin: 6px 0 8px 10px;
+  padding: 0 0 4px 18px;
+  border-left: 1px solid @org-tree-line-color;
+}
+
+ul.tpl-tree-root.tpl-org-tree.tpl-org-tree--lined .tpl-tree-child > li {
+  position: relative;
+  margin: 0;
+  padding: 3px 0;
+}
+
+/* 세로선에서 각 행으로 뻗는 가로 가이드선 */
+ul.tpl-tree-root.tpl-org-tree.tpl-org-tree--lined .tpl-tree-child > li::before {
+  content: '';
+  position: absolute;
+  left: -19px;
+  top: 50%;
+  width: 16px;
+  border-top: 1px solid @org-tree-line-color;
+  transform: translateY(-50%);
+  pointer-events: none;
+}

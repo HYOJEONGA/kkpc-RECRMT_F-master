@@ -1,0 +1,22 @@
+[
+  {
+    "text": "금호석유화학",
+    "value": "ABACUS",
+    "id": 1
+  },
+  {
+    "text": "AI빅데이터그룹",
+    "value": "AI",
+    "id": 2
+  },
+  {
+    "text": "응용정보사업팀",
+    "value": "AIBT",
+    "id": 3
+  },
+  {
+    "text": "IoT융합사업팀",
+    "value": "IOT",
+    "id": 4
+  }
+]

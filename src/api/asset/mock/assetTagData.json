@@ -1,0 +1,17 @@
+
+[
+  {
+    "properties": "CAN_ERR",
+    "unit": "T/F",
+    "max": "20",
+    "min": "5",
+    "id": "3c61f88a-297e-4ddc-8fdf-65d0432bb43b"
+  },
+  {
+    "properties": "Commend_Current",
+    "unit": "A",
+    "max": "50",
+    "min": "30",
+    "id": "142aada4-083b-4672-9fb6-8c8aa7c417e8"
+  }
+]

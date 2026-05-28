@@ -1,0 +1,32 @@
+[
+  {
+    "property_code": "RACK1_tag1",
+    "property_name": "CAN_ERR",
+    "last_updated": "2019-02-26 01:13:16",
+    "quality": "GOOD",
+    "unit": "unit1",
+    "max": "10",
+    "min": "1",
+    "time": "2019-02-26 01:13:16",
+    "current_value": "16.269",
+    "property_type": "Tag",
+    "data_type": "number",
+    "used_in": "Date",
+    "tag_name": "PTC....1"
+  },
+  {
+    "property_code": "RACK1_tag2",
+    "property_name": "Command_Current",
+    "last_updated": "2019-02-26 01:13:16",
+    "quality": "GOOD",
+    "unit": "unit2",
+    "max": "10",
+    "min": "1",
+    "time": "2019-02-26 01:13:16",
+    "current_value": "16.269",
+    "property_type": "Tag",
+    "data_type": "number",
+    "used_in": "Date",
+    "tag_name": "PTC....1"
+  }
+]

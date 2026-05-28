@@ -1,0 +1,47 @@
+[
+  {
+    "id": "nedong",
+    "parentId": "#",
+    "treeLevel": 1,
+    "sort":0,
+    "name": "Nedong",
+    "type": "Site",
+    "status": "",
+    "alert":"",
+    "updateDt": "2018-10-31 13:45:01",
+    "desc": "상세정보1"
+  },{
+    "id": "nedongPms",
+    "parentId": "nedong",
+    "treeLevel": 2,
+    "sort":0,
+    "name": "Nedong_PMS",
+    "type": "Line",
+    "status": "",
+    "alert": "warning",
+    "updateDt": "2018-10-31 13:51:01",
+    "desc": "상세정보2"
+  },{
+    "id": "nedongBattery",
+    "parentId": "nedongPms",
+    "treeLevel": 3,
+    "sort":0,
+    "name": "Nedong_battery",
+    "type": "Asset",
+    "status": "success",
+    "alert": "warning",
+    "updateDt": "2018-10-31 13:52:01",
+    "desc": "상세정보3"
+  },{
+    "id": "nedongBatteryRack1",
+    "parentId": "nedongPms",
+    "treeLevel": 3,
+    "sort":1,
+    "name": "Nedong_battery_Rack1",
+    "type": "Asset",
+    "status": "success",
+    "alert": "normal",
+    "updateDt": "2018-10-31 14:57:01",
+    "desc": "상세정보4"
+  }
+]

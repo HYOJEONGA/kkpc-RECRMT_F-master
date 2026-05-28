@@ -1,0 +1,100 @@
+// tui-calendar
+
+// 달력 버튼, 타이틀 영역
+.calendar_button_title {
+  @apply relative;
+}
+// 달력 버튼
+.el-button {
+  &:focus {
+    color: #606266;
+    border-color: #dcdfe6;
+    background-color: #fff;
+  }
+  // 화살표 버튼
+  &.is-circle {
+    @apply p-0;
+
+    width: 28px;
+    height: 28px;
+    line-height: 26px;
+  }
+  & + .el-button {
+    margin: 0;
+  }
+  &.calendar_arrow_btn {
+    @apply relative;
+    i {
+      @apply absolute;
+
+      top: 6px;
+      left: 6px;
+    }
+  }
+  // today 버튼
+  &.is-round {
+    @apply text-base py-0 px-5;
+
+    height: 28px;
+  }
+  &.calendar_today_btn {
+    @apply absolute top-0;
+
+    right: 40px;
+  }
+}
+
+// 달력 월
+.calendar_month {
+  @apply text-2xl py-0 px-5;
+
+  height: 28px;
+  line-height: 26px;
+  margin: 0 auto;
+}
+
+// 달력 요일
+.tui-full-calendar-month-dayname-item {
+  @apply text-base;
+}
+
+// 달력 숫자
+.tui-full-calendar-weekday-grid-header {
+  @apply text-base text-left;
+}
+
+// 캘린더 내용 박스
+.tui-full-calendar-weekday-schedule-block {
+  margin-top: 0 !important;
+  .tui-full-calendar-weekday-schedule {
+    cursor: default;
+  }
+  // 캘린더 내용 동그라미
+  .tui-full-calendar-weekday-schedule-bullet {
+    width: 4px;
+    height: 4px;
+    top: 10px !important;
+  }
+}
+// 캘린더 더보기 내용 동그라미
+.tui-full-calendar-month-more-schedule {
+  &.tui-full-calendar-weekday-schedule {
+    cursor: default;
+    &.tui-full-calendar-weekday-schedule-time {
+      .tui-full-calendar-weekday-schedule-bullet {
+        width: 4px;
+        height: 4px;
+        top: 10px !important;
+      }
+    }
+  }
+}
+
+// 캘린더 내용 텍스트
+.tui-full-calendar-weekday-schedule {
+  &.tui-full-calendar-weekday-schedule-time {
+    .tui-full-calendar-weekday-schedule-title {
+      text-align: left;
+    }
+  }
+}

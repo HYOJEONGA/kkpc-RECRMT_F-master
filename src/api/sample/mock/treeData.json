@@ -1,0 +1,145 @@
+[
+  {
+    "common_code_id": "root",
+    "prnt_common_code_id": "#",
+    "codelevel": 1,
+    "sort": 0,
+    "title": "root",
+    "value": "root",
+    "use_yn": "Y"    
+  },
+  {
+    "common_code_id": "UiFrameBatch",
+    "prnt_common_code_id": "root",
+    "codelevel": 2,
+    "sort": 0,
+    "title": "배치프로젝트",
+    "value": "batchProject",
+    "use_yn": "Y"    
+  },
+  {
+    "common_code_id": "UiFrameBatch_jobStat",
+    "prnt_common_code_id": "UiFrameBatch",
+    "codelevel": 3,
+    "sort": 0,
+    "title": "Job 상태",
+    "value": "",
+    "use_yn": "Y"    
+  },
+  {
+    "common_code_id": "UiFrameBatch_jobStat_start",
+    "prnt_common_code_id": "UiFrameBatch_jobStat",
+    "codelevel": 4,
+    "sort": 0,
+    "title": "시작",
+    "value": "start",
+    "use_yn": "Y"    
+  },
+  {
+    "common_code_id": "UiFrameBatch_jobStat_running",
+    "prnt_common_code_id": "UiFrameBatch_jobStat",
+    "codelevel": 4,
+    "sort": 1,
+    "title": "실행중",
+    "value": "running",
+    "use_yn": "Y"    
+  },
+  {
+    "common_code_id": "UiFrameBatch_jobStat_stop",
+    "prnt_common_code_id": "UiFrameBatch_jobStat",
+    "codelevel": 4,
+    "sort": 2,
+    "title": "중지",
+    "value": "stop",
+    "use_yn": "Y"    
+  },
+  {
+    "common_code_id": "UiFrameBatch_jobLogStat",
+    "prnt_common_code_id": "UiFrameBatch",
+    "codelevel": 3,
+    "sort": 1,
+    "title": "Job 로그 상태",
+    "value": "",
+    "use_yn": "Y"    
+  },
+  {
+    "common_code_id": "UiFrameBatch_jobCategory",
+    "prnt_common_code_id": "UiFrameBatch",
+    "codelevel": 3,
+    "sort": 2,
+    "title": "Job 유형",
+    "value": "",
+    "use_yn": "Y"    
+  },
+  {
+    "common_code_id": "UiFrameBatch_result",
+    "prnt_common_code_id": "UiFrameBatch",
+    "codelevel": 3,
+    "sort": 3,
+    "title": "실행결과",
+    "value": "",
+    "use_yn": "Y"    
+  },
+  {
+    "common_code_id": "system_layerid",
+    "prnt_common_code_id": "root",
+    "codelevel": 2,
+    "sort": 1,
+    "title": "SYSTEM_LAYERID",
+    "value": "",
+    "use_yn": "Y"    
+  },
+  {
+    "common_code_id": "custom_css",
+    "prnt_common_code_id": "root",
+    "codelevel": 2,
+    "sort": 2,
+    "title": "CustomCss",
+    "value": "",
+    "use_yn": "Y"    
+  },
+  {
+    "common_code_id": "asset_register",
+    "prnt_common_code_id": "root",
+    "codelevel": 2,
+    "sort": 3,
+    "title": "Asset등록",
+    "value": "",
+    "use_yn": "Y"    
+  },
+  {
+    "common_code_id": "family_site",
+    "prnt_common_code_id": "root",
+    "codelevel": 2,
+    "sort": 4,
+    "title": "FamilySite",
+    "value": "",
+    "use_yn": "Y"    
+  },{
+    "common_code_id": "configuration",
+    "prnt_common_code_id": "root",
+    "codelevel": 2,
+    "sort": 5,
+    "title": "Configuration",
+    "value": "",
+    "use_yn": "Y"    
+  },
+  {
+    "common_code_id": "systemn_yn",
+    "prnt_common_code_id": "root",
+    "codelevel": 2,
+    "sort": 6,
+    "title": "SYSTEM_YN",
+    "value": "",
+    "use_yn": "Y"    
+  },
+  {
+    "common_code_id": "factory",
+    "prnt_common_code_id": "root",
+    "codelevel": 2,
+    "sort": 7,
+    "title": "공장",
+    "value": "",
+    "use_yn": "Y"    
+  }
+]

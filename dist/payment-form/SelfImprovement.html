@@ -1,0 +1,253 @@
+<div class="payment_form_box" id="iframeApp">
+  <!-- 채용관리헤더 영역 -->
+  <table class="table_basic table_row_basic">
+    <caption class="tts">
+      신청인 정보
+    </caption>
+    <colgroup>
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+    </colgroup>
+    <tbody>
+      <tr>
+        <th>사번</th>
+        <td>{{ userInfo.PERNR }}</td>
+        <th>성명</th>
+        <td>{{ userInfo.ENAME }}</td>
+      </tr>
+      <tr>
+        <th>부서</th>
+        <td>{{ userInfo.ORGTX }}</td>
+        <th>직급</th>
+        <td>{{ userInfo.ZCDTX }}</td>
+      </tr>
+      <tr>
+        <th>신청일</th>
+        <td>{{ REQDA }}</td>
+        <th></th>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- 페이지 영역 -->
+  <!-- <table class="table_basic">
+    <caption class="tts">
+      페이지 정보1
+    </caption>
+    <colgroup>
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+    </colgroup>
+    <tbody>
+      <tr>
+        <th>배정시간</th>
+        <th>집합</th>
+        <th>사이버 직무</th>
+        <th>사이버 어학</th>
+      </tr>
+      <tr>
+        <td>{{ topStateData.E_QSCORE }}</td>
+        <td>{{ topStateData.E_QSCORE1 }}</td>
+        <td>{{ topStateData.E_QSCORE2 }}</td>
+        <td>{{ topStateData.E_QSCORE3 }}</td>
+      </tr>
+      <tr>
+        <th>계획시간</th>
+        <th>집합</th>
+        <th>사이버 직무</th>
+        <th>사이버 어학</th>
+      </tr>
+      <tr>
+        <td>{{ topStateData.E_PSCORE }}</td>
+        <td>{{ topStateData.E_PSCORE1 }}</td>
+        <td>{{ topStateData.E_PSCORE2 }}</td>
+        <td>{{ topStateData.E_PSCORE3 }}</td>
+      </tr>
+    </tbody>
+  </table> -->
+  <!-- 석유화학 -->
+    <table
+      class="table_basic"
+      v-if="userInfo && String(userInfo.BUKRS).trim() === '1000'"
+    >
+    <colgroup>
+      <col width="33.33%" />
+      <col width="33.33%" />
+      <col width="33.33%" />
+    </colgroup>
+    <tbody>
+      <tr>
+        <th>배정시간</th>
+        <th>직무과정</th>
+        <th>어학과정</th>
+      </tr>
+      <tr>
+        <td>{{ topStateData.E_QSCORE }}</td>
+        <td>{{ topStateData.E_QSCORE1 }}</td>
+        <td>{{ topStateData.E_QSCORE3 }}</td>
+      </tr>
+      <tr>
+        <th>계획시간</th>
+        <th>직무과정</th>
+        <th>어학과정</th>
+      </tr>
+      
+      <tr>
+        <td>{{ topStateData.E_PSCORE }}</td>
+        <td>{{ topStateData.E_PSCORE1 }}</td>
+        <td>{{ topStateData.E_PSCORE3 }}</td>
+      </tr>
+    </tbody>
+  </table>
+<!-- 석유화학 외 -->
+    <table
+    class="table_basic"
+    v-else
+  >
+    <colgroup>
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+    </colgroup>
+    <tbody>
+      <tr>
+        <th>배정시간</th>
+        <th>집합</th>
+        <th>사이버 직무</th>
+        <th>사이버 어학</th>
+      </tr>
+      <tr>
+        <td>{{ topStateData.E_QSCORE }}</td>
+        <td>{{ topStateData.E_QSCORE1 }}</td>
+        <td>{{ topStateData.E_QSCORE2 }}</td>
+        <td>{{ topStateData.E_QSCORE3 }}</td>
+      </tr>
+      <tr>
+        <th>계획시간</th>
+        <th>집합</th>
+        <th>사이버 직무</th>
+        <th>사이버 어학</th>
+      </tr>
+      <tr>
+        <td>{{ topStateData.E_PSCORE }}</td>
+        <td>{{ topStateData.E_PSCORE1 }}</td>
+        <td>{{ topStateData.E_PSCORE2 }}</td>
+        <td>{{ topStateData.E_PSCORE3 }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <div v-for="(row, idx) in gridData" :key="'row_' + idx" class="flex flex-wrap w-full">
+    <div class="w-full text-left">
+      <h2 class="table_title">교육과정명&nbsp;&#58;&nbsp;{{ row.TITLE }}</h2>
+    </div>
+    <table class="table_basic title_table table_row_basic">
+      <caption class="tts">
+        페이지 정보2
+      </caption>
+      <colgroup>
+        <col width="25%" />
+        <col width="25%" />
+        <col width="25%" />
+        <col width="25%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th>시작일</th>
+          <td>{{ row.BEGDA }}</td>
+          <th>종료일</th>
+          <td>{{ row.ENDDA }}</td>
+        </tr>
+        <tr>
+          <th>형태</th>
+          <td>{{ row.EDUSP_T }}</td>
+          <th>교육유형</th>
+          <td>{{ row.EDUTY_T }}</td>
+        </tr>
+        <tr>
+          <th>교육비</th>
+          <td class="text_right">{{ (row.ECOST1 | 0).toLocaleString() }}</td>
+          <th>출장비</th>
+          <td class="text_right">{{ (row.TRSUM1 | 0).toLocaleString() }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info_box" v-if="BTRTL === '4002'">
+    <h3>◎ 전자결재 결재선 지정(하기절차 반드시 준수)</h3>
+    <div>[사무직] 기안자 → 소속팀장</div>
+  </div>
+</div>
+
+<style scoped>
+  .info_box {
+    font-size: 12px;
+  }
+  .payment_form_box {
+    width: 640px;
+    margin: 20px auto 0;
+    font-size: 1rem;
+  }
+  .table_basic:first-child {
+    margin-top: 0;
+  }
+  .table_basic {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 1.5rem;
+  }
+  .table_basic.title_table {
+    margin-top: 6px;
+    margin-bottom: 12px;
+  }
+  .table_basic tbody {
+    border-top: 2px solid #757984;
+  }
+  .table_basic tbody th {
+    height: 30px;
+    padding: 3px 10px;
+    border: 1px solid #d4dce4;
+    background: #eff3f6;
+    text-align: center;
+  }
+  .table_basic tbody td {
+    height: 30px;
+    padding: 3px 10px;
+    text-align: center;
+    border: 1px solid #d4dce4;
+    font-family: 'Malgun Gothic';
+    color: #4e4e4e;
+  }
+  .table_basic tbody td.text_right {
+    text-align: right;
+  }
+  /* 가로형 테이블 일땐 상단 보더 없음 */
+  .table_row_basic {
+    border-top: none;
+  }
+  /* caption */
+  .tts {
+    position: absolute;
+    overflow: hidden;
+    text-indent: -9999px;
+    width: 1px;
+    height: 1px;
+    font-size: 0;
+    line-height: 0;
+  }
+  /* for문 돌릴때 테이블 위에 제목이 필요할 경우 */
+  h2.table_title {
+    font-size: 16px;
+    line-height: 18px;
+    margin: 15px 0 5px;
+  }
+  /* 비고, 사용목적일 경우 td에 text_box 추가 */
+  .table_basic tbody td.text_box {
+    height: 100px;
+  }
+</style>

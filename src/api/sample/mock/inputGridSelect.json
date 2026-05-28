@@ -1,0 +1,124 @@
+{
+  "project":[
+    {
+      "key": "woodwork1",
+      "value": "우드워크1"
+    },
+    {
+      "key": "woodwork2",
+      "value": "우드워크2"
+    },
+    {
+      "key": "woodwork3",
+      "value": "우드워크3"
+    }
+  ],
+  "discipline":[
+    {
+      "key": "woodworkRule1",
+      "value": "우드워크 정책1"
+    },
+    {
+      "key": "woodworkRule2",
+      "value": "우드워크 정책2"
+    },
+    {
+      "key": "woodworkRule3",
+      "value": "우드워크 정책3"
+    }
+  ],
+  "block":[
+    {
+      "key": "woodworkBlock1",
+      "value": "우드워크 블락1"
+    },
+    {
+      "key": "woodworkBlock2",
+      "value": "우드워크 블락2"
+    },
+    {
+      "key": "woodworkBlock3",
+      "value": "우드워크 블락3"
+    }
+  ],
+  "module":[
+    {
+      "key": "woodworkModule1",
+      "value": "우드워크 모듈1"
+    },
+    {
+      "key": "asssetModule2",
+      "value": "우드워크 모듈2"
+    },
+    {
+      "key": "asssetModule3",
+      "value": "우드워크 모듈3"
+    }
+  ],
+  "workdepth1":[
+    { 
+      "key": "hhim1",
+      "value": "장수"
+    },
+    { 
+      "key": "hhim2",
+      "value": "내동"
+    },
+    { 
+      "key": "hhim3",
+      "value": "한빛"
+    }
+  ],
+  "workdepth2":[
+    {
+      "key": "hq1",
+      "value": "본부1"
+    },
+    {
+      "key": "hq2",
+      "value": "본부2"
+    },
+    {
+      "key": "hq3",
+      "value": "본부3"
+    }
+  ],
+  "workdepth3":[
+    {
+      "key": "charge1",
+      "value": "담당1"
+    },
+    {
+      "key": "charge2",
+      "value": "담당2"
+    },
+    {
+      "key": "charge3",
+      "value": "담당3"
+    }
+  ],
+  "workdepth4":[
+    {
+      "key": "team1",
+      "value": "팀1"
+    },
+    {
+      "key": "team2",
+      "value": "팀2"
+    },
+    {
+      "key": "team3",
+      "value": "팀3"
+    }
+  ],
+  "foreigner":[
+    {
+      "key": "Y",
+      "value": "내국인"
+    },
+    {
+      "key": "N",
+      "value": "외국인"
+    }
+  ]
+}

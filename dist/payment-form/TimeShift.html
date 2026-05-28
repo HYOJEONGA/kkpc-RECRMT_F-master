@@ -1,0 +1,134 @@
+<div class="payment_form_box" id="iframeApp">
+  <!-- 채용관리헤더 영역 -->
+  <table class="table_basic table_row_basic">
+    <caption class="tts">
+      신청인 정보
+    </caption>
+    <colgroup>
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+    </colgroup>
+    <tbody>
+      <tr>
+        <th>사번</th>
+        <td>{{ PERNR }}</td>
+        <th>성명</th>
+        <td>{{ ENAME }}</td>
+      </tr>
+      <tr>
+        <th>부서</th>
+        <td>{{ ORGTX }}</td>
+        <th>직급</th>
+        <td>{{ ZCODU_T2 }}</td>
+      </tr>
+      <tr>
+        <th>신청일</th>
+        <td>{{ REQDA }}</td>
+        <th></th>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- 페이지 영역 -->
+  <table class="table_basic table_row_basic">
+    <caption class="tts">
+      시차출근제
+    </caption>
+    <colgroup>
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+    </colgroup>
+    <tbody>
+      <tr>
+        <th>신청기간</th>
+        <td colspan="3">{{ BETXT }}</td>
+      </tr>
+      <tr>
+        <th>신청유형</th>
+        <td colspan="3">{{ SCHKZ_T }}</td>
+      </tr>
+      <tr>
+        <th>휴게시간</th>
+        <td>{{ PDTXT }}</td>
+        <th>신청사유</th>
+        <td>{{ REQRS_T }}</td>
+      </tr>
+      <tr></tr>
+      <tr>
+        <th>상세사유</th>
+        <!-- <td colspan="3" class="text_box">{{ REQTX }}</td> -->
+        <td colspan="3" style="width:100%;">
+          <div style="min-height:105px; box-sizing:border-box; width:100%;text-align: left;">{{ REQTX }}</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="info_box" v-if="BTRTL === '4002'">
+    <h3>◎ 전자결재 결재선 지정(하기절차 반드시 준수)</h3>
+    <div>[사무직] 기안자 → 소속팀장 → 관리팀장 / 참조부서 : 관리팀</div>
+  </div>
+</div>
+
+<style scoped>
+  .info_box {
+    font-size: 12px;
+  }
+  .payment_form_box {
+    width: 640px;
+    margin: 20px auto 0;
+    font-size: 1rem;
+  }
+  .table_basic:first-child {
+    margin-top: 0;
+  }
+  .table_basic {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 1.5rem;
+  }
+  .table_basic tbody {
+    border-top: 2px solid #757984;
+  }
+  .table_basic tbody th {
+    height: 30px;
+    padding: 3px 10px;
+    border: 1px solid #d4dce4;
+    background: #eff3f6;
+    text-align: center;
+  }
+  .table_basic tbody td {
+    height: 30px;
+    padding: 3px 10px;
+    text-align: center;
+    border: 1px solid #d4dce4;
+    font-family: 'Malgun Gothic';
+    color: #4e4e4e;
+  }
+  .table_basic tbody td.text_left {
+    text-align: left;
+  }
+  /* 비고, 사용목적일 경우 td에 text_box 추가 */
+  .table_basic tbody td.text_box {
+    text-align: left;
+    height: 100px;
+  }
+  /* 가로형 테이블 일땐 상단 보더 없음 */
+  .table_row_basic {
+    border-top: none;
+  }
+  /* caption */
+  .tts {
+    position: absolute;
+    overflow: hidden;
+    text-indent: -9999px;
+    width: 1px;
+    height: 1px;
+    font-size: 0;
+    line-height: 0;
+  }
+</style>

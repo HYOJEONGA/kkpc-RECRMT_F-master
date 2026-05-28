@@ -1,0 +1,445 @@
+<div class="payment_form_box" id="iframeApp">
+  <!-- 채용관리헤더 영역 -->
+  <table class="table_basic table_row_basic">
+    <caption class="tts">
+      신청인 정보
+    </caption>
+    <colgroup>
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+    </colgroup>
+    <tbody>
+      <tr>
+        <th>사번</th>
+        <td>{{ PERNR }}</td>
+        <th>성명</th>
+        <td>{{ ENAME }}</td>
+      </tr>
+      <tr>
+        <th>부서</th>
+        <td>{{ ORGTX }}</td>
+        <th>직급</th>
+        <td>{{ ZCDTX }}</td>
+      </tr>
+      <tr>
+        <th>신청일</th>
+        <td>{{ REQDY }}</td>
+        <th></th>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- 페이지 영역 -->
+  <table class="table_basic table_row_basic">
+    <caption class="tts">
+      출장결과보고
+    </caption>
+    <colgroup>
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+    </colgroup>
+    <tbody>
+      <tr>
+        <th>구분</th>
+        <td>{{ STEXT }}</td>
+        <th>출장번호</th>
+        <td>{{ ZBTRNO }}</td>
+      </tr>
+      <tr>
+        <th v-if="BUKRS === '1000' || BUKRS === '2000' || BUKRS === '4000'">
+          연구소WBS
+          <!-- 석유화학만 노출 -->
+        </th>
+        <td v-if="BUKRS === '1000' || BUKRS === '2000' || BUKRS === '4000'">{{ PROJK }}</td>
+        <th>목적지</th>
+        <td :colspan="BUKRS === '1000' || BUKRS === '2000' || BUKRS === '4000' ? '' : '3'">{{ DESTI }}</td>
+      </tr>
+      <tr v-if="BUKRS === '1000'">
+        <th>
+          클레임
+          <!-- 석유화학만 노출 -->
+        </th>
+        <td>{{ ZCLAYN_T }}</td>
+        <th>
+          클레임번호
+          <!-- 석유화학만 노출 -->
+        </th>
+        <td>{{ ZRCEPNO }}</td>
+      </tr>
+      <!-- 해외출장일 경우 노출-->
+      <tr v-if="SUBTY === '0002'">
+        <th>장소구분</th>
+        <td>{{ BTRCD_T }}</td>
+        <th>환율</th>
+        <td class="text_right">{{ (ERATE_KRW | 0).toLocaleString() }}</td>
+      </tr>
+      <!-- // 해외출장일 경우 노출-->
+      <tr>
+        <th>제목</th>
+        <td colspan="3" class="text_left">{{ TITLE }}</td>
+      </tr>
+      <tr>
+        <th>내용</th>
+        <!-- <td colspan="3" class="text_box table_thead_none">
+          <div class="tui-editor-contents" v-html="CONTENTS_01"></div>
+        </td> -->
+        <td colspan="3" class="table_thead_none">
+          <div class="tui-editor-contents" v-html="CONTENTS_01" style="min-height:105px; box-sizing:border-box; width:100%;text-align: left;"></div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- 해외출장일 경우 노출-->
+  <h5 v-if="SUBTY === '0002'">항공권</h5>
+  <table v-if="SUBTY === '0002'" class="table_basic table_row_basic header_top">
+    <caption class="tts">
+      항공권
+    </caption>
+    <colgroup>
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+    </colgroup>
+    <tbody>
+      <tr>
+        <th>출국항공사</th>
+        <td>{{ DPAIR1_T }}</td>
+        <th>좌석</th>
+        <td>{{ DPCLS1_T }}</td>
+      </tr>
+      <tr>
+        <th>귀국항공사</th>
+        <td>{{ ARAIR1_T }}</td>
+        <th>좌석</th>
+        <td>{{ ARCLS1_T }}</td>
+      </tr>
+      <tr v-for="(LOAIR, idx) in LOAIR_LIST" :key="'LOAIR_' + idx">
+        <th>경유</th>
+        <td>{{ LOAIR.LOAIR_T }}</td>
+        <th>좌석</th>
+        <td>{{ LOAIR.LOCLS_T }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- // 해외출장일 경우 노출-->
+  <div class="result_box">
+    <h5 class="result_title">
+      출장비용(원)
+    </h5>
+    <a :href="location.origin + '/#/hr-viewer/result-detail?POPUP=' + POPUP" target="_blank" class="result_hrdf">
+      상세보기
+    </a>
+  </div>
+
+  <!-- // 석유화학일경우 -->
+  <table class="table_basic table_row_basic header_top table_cost" v-if="BUKRS === '1000'">
+    <caption class="tts">
+      출장비용
+    </caption>
+    <colgroup>
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+    </colgroup>
+    <tbody>
+      <tr>
+        <th>교통비</th>
+        <td>{{ (TRANS_KRW | 0).toLocaleString() }}</td>
+        <th>숙박비</th>
+        <td>{{ (HOTEL_KRW | 0).toLocaleString() }}</td>
+      </tr>
+      <tr>
+        <th v-if="SUBTY === '0002'">
+          <!-- 해외교육일 경우 노출-->
+          항공비
+        </th>
+        <th v-else>
+          <!-- 국내출장일 경우 총이동거리-->
+          총 이동거리
+        </th>
+
+        <td v-if="SUBTY === '0002'">{{ (AIRFEE_KRW | 0).toLocaleString() }}</td>
+        <td v-else>{{ (DISTNS | 0).toLocaleString() }}</td>
+        <th>일비</th>
+        <td>{{ (WAGES_KRW | 0).toLocaleString() }}</td>
+      </tr>
+      <tr>
+        <th v-if="SUBTY === '0002'">
+          <!-- 해외출장일 경우 노출-->
+          기내숙박
+        </th>
+        <td v-if="SUBTY === '0002'">{{ (INLOD_KRW | 0).toLocaleString() }}</td>
+
+        <th v-if="SUBTY === '0002'">
+          <!-- 해외출장일 경우 노출-->
+          통신비
+        </th>
+        <td v-if="SUBTY === '0002'">{{ (POSTAGE_KRW | 0).toLocaleString() }}</td>
+      </tr>
+      <tr>
+        <th>기타</th>
+        <td>{{ (EXTRA_KRW | 0).toLocaleString() }}</td>
+        <th>합계</th>
+        <td>{{ (TOTAL_KRW | 0).toLocaleString() }}</td>
+      </tr>
+      <tr>
+        <th>숙박비 한도</th>
+        <td>{{ (WAGES_BASIS_KRW | 0).toLocaleString() }}</td>
+      </tr>
+      <tr>
+        <th>숙박비 초과사유</th>
+        <td colspan="3" class="text_left">{{ RSNHOTEL }}</td>
+      </tr>
+      <tr>
+        <th>비용참고</th>
+        <!-- <td
+          colspan="3"
+          class="text_box table_thead_none"
+          v-html="CONTENTS_02.replace(/\\N/g, '<br>').replace(/\n/g, '<br>')"
+        ></td> -->
+        <td colspan="3" class="table_thead_none">
+          <div class="tui-editor-contents" v-html="CONTENTS_02.replace(/\\N/g, '<br>')" style="min-height:105px; box-sizing:border-box; width:100%;text-align: left;"></div>
+        </td>
+      </tr>
+      <tr>
+        <th>출장결과</th>
+        <!-- <td colspan="3" class="text_box table_thead_none">
+          <div class="tui-editor-contents" v-html="CONTENTS_03"></div>
+        </td>-->
+        <td colspan="3" class="table_thead_none">
+          <div class="tui-editor-contents" v-html="CONTENTS_03" style="min-height:105px; box-sizing:border-box; width:100%;text-align: left;"></div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- // 석유화학 외  -->
+
+  <table class="table_basic table_row_basic header_top table_cost" v-if="BUKRS !== '1000'">
+    <caption class="tts">
+      출장비용
+    </caption>
+    <colgroup>
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+    </colgroup>
+    <tbody>
+      <tr>
+        <th>교통비</th>
+        <td>{{ (TRANS_KRW | 0).toLocaleString() }}</td>
+        <th>숙박비</th>
+        <td>{{ (HOTEL_KRW | 0).toLocaleString() }}</td>
+      </tr>
+      <tr>
+        <th v-if="SUBTY === '0002'">
+          <!-- 해외교육일 경우 노출-->
+          항공비
+        </th>
+        <th v-else>
+          <!-- 국내출장일 경우 총이동거리-->
+          총 이동거리
+        </th>
+
+        <td v-if="SUBTY === '0002'">{{ (AIRFEE_KRW | 0).toLocaleString() }}</td>
+        <td v-else>{{ (DISTNS | 0).toLocaleString() }}</td>
+        <th>일비</th>
+        <td>{{ (WAGES_KRW | 0).toLocaleString() }}</td>
+      </tr>
+      <tr>
+        <th v-if="SUBTY === '0002'">
+          <!-- 해외출장일 경우 노출-->
+          기내숙박
+        </th>
+        <td v-if="SUBTY === '0002'">{{ (INLOD_KRW | 0).toLocaleString() }}</td>
+        <th>기타</th>
+        <td :colspan="SUBTY === '0001' ? '3' : ''">
+          {{ (EXTRA_KRW | 0).toLocaleString() }}
+        </td>
+      </tr>
+      <tr>
+        <th>합계</th>
+        <td>{{ (TOTAL_KRW | 0).toLocaleString() }}</td>
+
+        <th>숙박비 한도</th>
+        <td>{{ (WAGES_BASIS_KRW | 0).toLocaleString() }}</td>
+      </tr>
+      <tr>
+        <th>숙박비 초과사유</th>
+        <td colspan="3" class="text_left">{{ RSNHOTEL }}</td>
+      </tr>
+      <tr>
+        <th>비용참고</th>
+        <!-- <td
+          colspan="3"
+          class="text_box table_thead_none"
+          v-html="CONTENTS_02.replace(/\\N/g, '<br>').replace(/\n/g, '<br>')"
+        ></td> -->
+        <td colspan="3" class="table_thead_none">
+          <div class="tui-editor-contents" v-html="CONTENTS_02.replace(/\\N/g, '<br>').replace(/\n/g, '<br>')" style="min-height:105px; box-sizing:border-box; width:100%;text-align: left;"></div>
+        </td>
+      </tr>
+      <tr>
+        <th>출장결과</th>
+        <!-- <td colspan="3" class="text_box table_thead_none">
+          <div class="tui-editor-contents" v-html="CONTENTS_03"></div>
+        </td>-->
+        <td colspan="3" class="table_thead_none">
+          <div class="tui-editor-contents" v-html="CONTENTS_03" style="min-height:105px; box-sizing:border-box; width:100%;text-align: left;"></div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table class="table_basic table_row_basic" v-if="BUKRS === '1000'">
+    <caption class="tts">
+      <!--활동일지번호 -->
+    </caption>
+    <colgroup>
+      <col width="25%" />
+      <col width="75%" />
+    </colgroup>
+    <tbody>
+      <!--
+      <tr v-if="BUKRS === '1000'">
+        <th>활동일지번호</th>
+        <td class="text_left">
+          <span v-for="(CRMNR, idx) in CRMNR_LIST" :key="'CRMNR_' + CRMNR.number" class="pr_8px">
+            <a :href="CRMNR.url + '/auth/loginSSO_HR.do?authkey=' + CRMNR.number" target="_blank">{{ CRMNR.number }}</a>
+          </span>
+        </td>
+      </tr>
+      -->
+      <tr v-if="BUKRS === '1000'">
+        <th>
+          추후 조치사항
+          <!-- 석유화학만 노출 -->
+        </th>
+        <!-- <td class="text_box">{{ CONTENTS_04 }}</td> -->
+        <td style="width:100%;">
+          <div style="min-height:105px; box-sizing:border-box; width:100%;text-align: left;">{{ CONTENTS_04 }}</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="info_box" v-if="BTRTL === '4002'">
+    <h3>◎ 전자결재 결재선 지정(하기절차 반드시 준수)</h3>
+    <!-- <div>[사무직, 기능직] 기안자 → 『합의』관리팀 이미애 → 소속팀장 → 관리팀장</div> -->
+    <!-- <div>[사무직, 기능직] 기안자 → 『합의』관리팀 박채연 → 소속팀장 → 관리팀장</div> -->
+    <div>[사무직, 기술직] 기안자 → 소속팀장</div>
+  </div>
+</div>
+
+<style scoped>
+  .info_box {
+    font-size: 12px;
+  }
+  .payment_form_box {
+    width: 640px;
+    margin: 20px auto 0;
+    font-size: 1rem;
+  }
+
+  .table_basic:first-child {
+    margin-top: 0;
+  }
+
+  .table_basic {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 1.5rem;
+  }
+
+  .table_basic tbody {
+    border-top: 2px solid #757984;
+  }
+
+  .table_basic tbody th {
+    height: 30px;
+    padding: 3px 10px;
+    border: 1px solid #d4dce4;
+    background: #eff3f6;
+    text-align: center;
+  }
+
+  .table_basic tbody td {
+    height: 30px;
+    padding: 3px 10px;
+    text-align: center;
+    border: 1px solid #d4dce4;
+    font-family: 'Malgun Gothic';
+    color: #4e4e4e;
+  }
+
+  .table_basic tbody td.text_left,
+  .table_basic tbody th.text_left {
+    text-align: left;
+  }
+
+  h5 {
+    margin-bottom: 0;
+  }
+
+  table.header_top {
+    margin-top: 5px;
+    margin-bottom: 0;
+  }
+
+  /* 금액이 들어가는 테이블 */
+  .table_cost tr td {
+    text-align: right;
+  }
+  /* 비고, 사용목적일 경우 td에 text_box 추가 */
+  .table_basic tbody td.text_box {
+    text-align: left;
+    height: 100px;
+  }
+
+  /* 가로형 테이블 일땐 상단 보더 없음 */
+  .table_row_basic {
+    border-top: none;
+  }
+  /* 에디터 img size */
+  /* .tui-editor-contents img {
+    max-width: 442px !important;
+  } */
+  /* editor viewer 안에 테이블 헤더 날리기 */
+  .table_thead_none .tui-editor-contents table thead {
+    display: none;
+  }
+  /* caption */
+  .tts {
+    position: absolute;
+    overflow: hidden;
+    text-indent: -9999px;
+    width: 1px;
+    height: 1px;
+    font-size: 0;
+    line-height: 0;
+  }
+
+  .pr_8px {
+    padding-right: 8px;
+  }
+  /* 결과보고 상세조회 */
+  .result_box {
+    display: flex;
+  }
+  .result_title {
+    width: 80%;
+  }
+  .result_hrdf {
+    width: 20%;
+    font-size: 0.83rem;
+    text-align: right;
+    margin-top: 22px;
+    color: #107bcf;
+  }
+</style>

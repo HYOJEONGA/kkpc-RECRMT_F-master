@@ -1,0 +1,211 @@
+<div class="payment_form_box" id="iframeApp">
+  <!-- 채용관리헤더 영역 -->
+  <table class="table_basic table_row_basic">
+    <caption class="tts">
+      신청인 정보
+    </caption>
+    <colgroup>
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+      <col width="25%" />
+    </colgroup>
+    <tbody>
+      <tr>
+        <th>사번</th>
+        <td>{{ applyBaseData.PERNR }}</td>
+        <th>성명</th>
+        <td>{{ applyBaseData.ENAME }}</td>
+      </tr>
+      <tr>
+        <th>부서</th>
+        <td>{{ applyBaseData.ORGTX }}</td>
+        <th>직급</th>
+        <td>{{ applyBaseData.ZCODU_T2 }}</td>
+      </tr>
+      <tr>
+        <th>신청일</th>
+        <td>{{ applyBaseData.REQDA }}</td>
+        <th></th>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- 페이지 영역 -->
+  <table class="table_basic table_row_basic">
+    <caption class="tts">
+      탄력근무제 1
+    </caption>
+    <colgroup>
+      <col width="25%" />
+      <col width="75%" />
+    </colgroup>
+    <tbody>
+      <tr>
+        <th>단위기간</th>
+        <td class="text-left">{{ applyBaseData.FXTRM_T }}</td>
+      </tr>
+      <tr>
+        <th>신청사유</th>
+        <td class="text_left">{{ applyBaseData.REQTX }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <table class="table_basic table_row_basic">
+    <caption class="tts">
+      탄력근무제
+    </caption>
+    <colgroup>
+      <col width="5%" />
+      <col width="15%" />
+      <col width="10%" />
+      <col width="10%" />
+      <col width="10%" />
+      <col width="10%" />
+      <col width="10%" />
+      <col width="10%" />
+      <col width="10%" />
+      <!-- <col width="10%" /> -->
+      <col width="5%" />
+    </colgroup>
+    <thead>
+      <tr>
+        <th colspan="2">구분</th>
+        <th>월</th>
+        <th>화</th>
+        <th>수</th>
+        <th>목</th>
+        <th>금</th>
+        <th>토</th>
+        <th>일</th>
+        <th>
+          계획
+          <br />
+          근무시간
+        </th>
+      </tr>
+    </thead>
+    <tbody v-for="(weekArr, index) in weekList">
+      <tr :key="'weekArr_day_' + index">
+        <td rowspan="4" class="text_center p_0">{{ weekArr[0].ZWEEK_T }}</td>
+        <td class="p_0">일자</td>
+        <td
+          v-for="(weekObj, idx) in weekArr"
+          :key="'weekObj_day_' + weekObj.DATUM + idx + index"
+          class="text_center p_0"
+        >
+          {{ weekObj.DATUM }}
+        </td>
+        <td rowspan="4" class="text_center p_0">{{ weekArr[0].ZWSUM }}</td>
+      </tr>
+      <tr :key="'weekArr_workTime_' + index">
+        <td class="text_center p_0">근무시간</td>
+        <td
+          v-for="(weekObj, idx) in weekArr"
+          :key="'weekObj_workTime_' + weekObj.DATUM + idx + index"
+          class="text_center p_0"
+        >
+          {{ weekObj.WHOUR }}
+        </td>
+      </tr>
+      <tr :key="'weekArr_strtTime_endTime_' + index">
+        <td class="p_0">시업/종업시간</td>
+        <td
+          v-for="(weekObj, idx) in weekArr"
+          :key="'weekObj_strtTime_endTime_' + weekObj.DATUM + idx + index"
+          class="p_0"
+        >
+          {{ weekObj.BEGUZ }}
+          <br />
+          -{{ weekObj.ENDUZ }}
+        </td>
+      </tr>
+      <tr :key="'weekArr_workDay_and_holiDay_' + index">
+        <td class="p_0">근무/휴무</td>
+        <td
+          v-for="(weekObj, idx) in weekArr"
+          :key="'weekObj_workDay_and_holiDay_' + weekObj.DATUM + idx + index"
+          class="p_0"
+        >
+          {{ weekObj.AWART_T }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="info_box" v-if="BTRTL === '4002'">
+    <h3>◎ 전자결재 결재선 지정(하기절차 반드시 준수)</h3>
+    <div>[사무직] 기안자 → 소속팀장 / 참조부서 : 관리팀</div>
+    <!-- <div>[사무직] 기안자 → 소속팀장 → 관리팀장/ 참조부서 : 관리팀</div> 20210719 이미애 사원 삭제요청 -->
+    <!-- <div class="pd_left">(사무실에서 근무하는 기능직 포함)</div>  20210518 김백규 대리 삭제 요청 -->
+  </div>
+</div>
+
+<style scoped>
+  .info_box {
+    font-size: 12px;
+  }
+  .pd_left {
+    padding-left: 50px;
+  }
+  .payment_form_box {
+    width: 640px;
+    margin: 20px auto 0;
+    font-size: 1rem;
+  }
+  .table_basic:first-child {
+    margin-top: 0;
+  }
+  .table_basic {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 1.5rem;
+  }
+  .table_basic thead {
+    border-top: 2px solid #757984;
+  }
+  .table_basic thead th {
+    background: #eff3f6;
+    border: 1px solid #d4dce4;
+  }
+  .table_basic tbody th {
+    height: 30px;
+    padding: 3px 10px;
+    border: 1px solid #d4dce4;
+    background: #eff3f6;
+    text-align: center;
+  }
+  .table_basic tbody td {
+    height: 30px;
+    padding: 3px 10px;
+    text-align: center;
+    border: 1px solid #d4dce4;
+    font-family: 'Malgun Gothic';
+    color: #4e4e4e;
+  }
+  .table_basic tbody td.p_0 {
+    padding: 3px 2px;
+  }
+  .table_basic tbody td.text_left {
+    text-align: left;
+  }
+  /* 비고, 사용목적일 경우 td에 text_box 추가 */
+  .table_basic tbody td.text_box {
+    height: 100px;
+    text-align: left;
+  }
+  /* 가로형 테이블 일땐 상단 보더 없음 */
+  .table_row_basic {
+    border-top: none;
+  }
+  /* caption */
+  .tts {
+    position: absolute;
+    overflow: hidden;
+    text-indent: -9999px;
+    width: 1px;
+    height: 1px;
+    font-size: 0;
+    line-height: 0;
+  }
+</style>

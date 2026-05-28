@@ -1,0 +1,272 @@
+/* 일반적인 CSS 형식으로 작성해도 됩니다. */
+
+// tailwindcss 1.0.4ver 추가사항
+#app {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 700;
+  }
+  img {
+    display: inline;
+  }
+}
+
+a {
+  &.link_style {
+    @apply underline text-blue-600 cursor-pointer;
+
+    line-height: 30px;
+  }
+}
+
+// 내용부가 짧을때 스크롤 안생기게 하려고 스타일 지정
+.el-container {
+  .main_section_scroll {
+    &:fullscreen {
+      object-fit: contain;
+      position: fixed !important;
+      top: 0px !important;
+      right: 0px !important;
+      bottom: 0px !important;
+      left: 0px !important;
+      box-sizing: border-box !important;
+      min-width: 0px !important;
+      max-width: none !important;
+      min-height: 0px !important;
+      // max-height: none !important;
+      width: 100% !important;
+      height: 100% !important;
+      transform: none !important;
+      margin: 0px !important;
+      max-height: 100vh !important;
+    }
+    > .fixed_height-content {
+      > .__vuescroll {
+        > .__panel {
+          > .__view {
+            min-height: 90% !important;
+          }
+        }
+      }
+    }
+  }
+}
+.__bar-is-vertical,
+.__bar-is-horizontal {
+  background: rgb(167, 167, 167) !important;
+}
+
+// 커스텀팝업 스크롤있을때 스타일
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  &.hasVBar {
+    > .__panel {
+      margin-right: -11px !important;
+    }
+  }
+}
+
+// 텍스트 숨김 처리
+.tts {
+  @apply absolute overflow-hidden;
+
+  text-indent: -9999px;
+  width: 1px;
+  height: 1px;
+  font-size: 0;
+  line-height: 0;
+}
+
+// history tab 유무에 따른 content_area 높이
+.content_area {
+  height: calc(100vh - 160px);
+}
+
+.history_area {
+  & + .content_area {
+    height: calc(100% - 76px);
+  }
+}
+
+// content 영역
+.el-main {
+  @apply relative;
+
+  padding: 15px;
+
+  .inner {
+    @apply mx-auto;
+  }
+}
+
+// content 영역 상단
+.content_head {
+  @apply overflow-hidden;
+
+  margin-bottom: 15px;
+}
+
+// content 영역 상단 타이틀
+.uiframe_tlt_page {
+  color: @blackColor_02;
+  font-size: 20px;
+}
+
+// content 영역 상단 메뉴 경로
+.el-breadcrumb {
+  @apply inline-block;
+
+  margin-top: 4px;
+  margin-bottom: 5px;
+
+  .el-breadcrumb__item {
+    font-family: 'Malgun Gothic';
+  }
+
+  .el-breadcrumb__inner {
+    color: @subColor_05;
+    font-size: 13px;
+
+    &.is-link {
+      font-weight: normal;
+    }
+  }
+
+  .el-icon-arrow-right {
+    margin: 0 3px;
+
+    &:before {
+      content: '>';
+      color: @subColor_05;
+      font-size: 20px;
+    }
+  }
+}
+
+// content 영역 내 title
+.title1 {
+  @apply text-left;
+
+  margin-top: 20px;
+  margin-bottom: 10px;
+
+  &:first-of-type {
+    @apply mt-0;
+  }
+}
+
+// 구분선
+.divider_line {
+  @apply w-full;
+
+  height: 1px;
+  background-color: @subColor_08;
+}
+
+// uiframe_box와 같이 보더 색
+.uiframe_border_color {
+  border-color: @subColor_08;
+}
+
+// api사용 할때 나오는 '로딩중입니다' 화면
+.el-loading-mask {
+  width: 180px !important;
+  height: 130px !important;
+  top: calc((100vh - 130px) / 2) !important;
+  left: calc((100% - 150px) / 2) !important;
+  border-radius: 20px !important;
+  .el-loading-spinner {
+    height: 80px;
+    position: absolute;
+    top: 25px;
+    left: 0;
+    .el-icon-loading {
+      color: #fff;
+      font-size: 45px;
+    }
+    .el-loading-text {
+      color: #fff;
+      margin-top: 10px;
+    }
+  }
+  &.is-fullscreen {
+    .el-loading-spinner {
+      margin-top: 0px;
+    }
+  }
+}
+
+// 팝업오픈 시 el-main 스크롤 막는 스타일
+// vue-scroll 두번째 div에 스크롤을 막음
+// 팝업내에있는 스크롤과 다르게 인라인스타일이 적용되어 important 사용
+// (x, y 각각 적용됨)
+.overflow_y_hidden {
+  // 첫번째 div
+  > div.__vuescroll,
+  > div.vBarVisible {
+    // 두번째 div
+    > div.__panel {
+      -ms-overflow-y: hidden !important;
+      overflow-y: hidden !important;
+      // 세번째 div
+      > div.__view {
+        // el-main
+        > .scroll_y_hidden {
+          overflow-y: hidden;
+          -ms-overflow-y: hidden;
+        }
+      }
+    }
+  }
+}
+
+// Font Awesome 제거 후 아이콘 공백 방지를 위한 최소 대체 아이콘 스타일
+// - 기존 템플릿이 사용하던 `fa-*` 클래스만 대응한다.
+// - 외부 유료/전용 라이브러리 없이 텍스트 심볼로 동일 위치에 표시한다.
+.fas,
+.far,
+.fab {
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+  line-height: 1;
+
+  &::before {
+    display: inline-block;
+    content: '•';
+    font-style: normal;
+    font-weight: 700;
+  }
+}
+
+.fa-bars::before { content: '≡'; }
+.fa-folder-open::before { content: '📂'; }
+.fa-file::before { content: '📄'; }
+.fa-cloud-sun::before { content: '⛅'; }
+.fa-solar-panel::before { content: '▦'; }
+.fa-sticky-note::before { content: '📝'; }
+.fa-envelope::before { content: '✉'; }
+.fa-address-card::before { content: '🪪'; }
+.fa-igloo::before { content: '⌂'; }
+.fa-snowman::before { content: '☃'; }
+.fa-accessible-icon::before { content: '♿'; }
+.fa-air-freshener::before { content: '✦'; }
+.fa-algolia::before { content: 'A'; }
+.fa-american-sign-language-interpreting::before { content: '🤟'; }
+.fa-allergies::before { content: '⚕'; }
+.fa-ambulance::before { content: '🚑'; }
+
+// Font Awesome 유틸리티 클래스와 유사한 최소 동작 보장
+.fa-xs { font-size: 0.75em; }
+.fa-sm { font-size: 0.875em; }
+.fa-lg { font-size: 1.333333em; }
+.fa-2x { font-size: 2em; }
+.fa-5x { font-size: 5em; }
+.fa-rotate-90 { transform: rotate(90deg); }
+.fa-rotate-180 { transform: rotate(180deg); }
+.fa-rotate-270 { transform: rotate(270deg); }
+.fa-flip-horizontal { transform: scaleX(-1); }
+.fa-flip-vertical { transform: scaleY(-1); }

@@ -1,0 +1,555 @@
+/* 다른 위치의 less나 css 파일들을 이렇게 import 할 수 있습니다. */
+/* less의 경우 확장자를 안써도 됩니다. */
+/* default less 셋 */
+
+@import './envs';
+@import './dashboard';
+@import './common';
+@import './menu';
+@import './button';
+@import './table';
+@import './form';
+@import './popup';
+@import './tab';
+@import './board';
+@import './icon';
+@import './aggrid.less';
+
+// ie6~8 브라우저 버그 떄문에 ?#iefix 필요
+// @font-face {
+//   font-family: 'NotoSansKR-Regular';
+//   src: url('./font/NotoSansKR-Regular.woff') format('woff'),
+//     url('./font/NotoSansKR-Regular.otf') format('opentype');
+// }
+// @font-face {
+//   font-family: 'NotoSansKR-Bold';
+//   src: url('./font/NotoSansKR-Bold.woff') format('woff'),
+//     url('./font/NotoSansKR-Bold.otf') format('opentype');
+// }
+// @font-face {
+//   font-family: 'NotoSansKR-Light';
+//   src: url('./font/NotoSansKR-Light.woff') format('woff'),
+//     url('./font/NotoSansKR-Light.otf') format('opentype');
+// }
+
+html {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+// 개발환경 셋
+.dev_box {
+  border: 1px solid @subColor_02;
+}
+
+// 서비스 셋
+.btn {
+  @apply font-bold py-2 px-4 mx-2 rounded;
+}
+
+.btn_blue {
+  @apply bg-blue-600 text-white;
+}
+
+.btn_blue:hover {
+  @apply bg-blue-700;
+}
+
+// main header
+.el-header {
+  padding: 0;
+  border-bottom: 1px solid @subColor_08;
+  // top
+  .top {
+    overflow: hidden;
+    height: 55px;
+    position: relative;
+    // 로고 적용하는 부분
+    h1 {
+      position: absolute;
+      top: 15px;
+      left: 30px;
+      width: 150px;
+      cursor: pointer;
+      a {
+        display: block;
+        width: 150px;
+        height: 24px;
+        text-indent: -9999rem;
+        overflow: hidden;
+        &.ci_ko {
+          background: url('./image/kkpc_01.png') no-repeat;
+          background-size: 100%;
+        }
+        &.ci_en {
+          background: url('./image/kkpcCI_en_01.png') no-repeat;
+          background-size: 100%;
+        }
+      }
+    }
+    // 로고 옆 타이틀
+    p {
+      color: @mainColor01;
+      font-size: 18px;
+      position: absolute;
+      top: calc(35px / 2);
+      left: 222px;
+    }
+    // 우측 서브메뉴 기본설정
+    ul {
+      display: flex;
+      list-style: none;
+      padding: 0;
+      position: absolute;
+      top: 0;
+      right: 30px;
+      li {
+        position: relative;
+        height: 55px;
+        line-height: 55px;
+        &:nth-child(1)::before,
+        &:nth-child(2)::before,
+        &:nth-child(3)::before {
+          content: '';
+          width: 0;
+          height: 10px;
+          position: absolute;
+          top: 23px;
+          right: 0;
+          border-right: 1px solid @subColor_07;
+        }
+        a {
+          color: @subColor_05;
+          font-size: 14px;
+          text-decoration: none;
+          padding: 3px 15px;
+        }
+        // 알림
+        .el-icon-bell {
+          &:before {
+            font-weight: bold;
+          }
+        }
+        .el-badge {
+          display: block;
+          .el-badge__content.is-fixed {
+            top: 17px;
+            right: 20px;
+            line-height: 16px;
+          }
+        }
+        // 언어변경
+        .el-dropdown {
+          height: 20px;
+          margin-top: calc(35px / 2);
+          background: @subColor_05;
+          border-radius: 3px;
+          .el-button--primary {
+            width: 20px;
+            height: 20px;
+            padding: 3px;
+            border: 0;
+            display: block;
+            &.i18n_btn_ko {
+              background: url('./image/i18n_ko.png') no-repeat;
+              background-size: 80%;
+              background-position: 2px 2px;
+            }
+            &.i18n_btn_en {
+              background: url('./image/i18n_en.png') no-repeat;
+              background-size: 77%;
+              background-position: 2px 2px;
+            }
+          }
+        }
+        // 타입변경 셀렉트박스
+        .frame_cbo {
+          height: 20px;
+          line-height: 19px;
+          min-width: 55px;
+          padding: 0 15px 0 5px;
+          color: @subColor_05;
+          margin-left: 10px;
+          margin-right: 10px;
+          margin-top: calc(36px / 2);
+        }
+        &:last-child .frame_cbo {
+          min-width: 45px;
+        }
+        // 대시보드 확장 아이콘
+        &.dashboard_full_icon {
+          div {
+            position: relative;
+            width: 20px;
+            height: 20px;
+            margin-top: calc(35px / 2);
+            &:hover {
+              button {
+                color: @mainColor01;
+              }
+            }
+            button {
+              position: absolute;
+              top: -3px;
+              left: -3px;
+              font-size: 26px;
+              color: #646975;
+              outline: none;
+              transform: rotate(45deg);
+              -webkit-transform: rotate(45deg);
+            }
+          }
+        }
+      }
+    }
+  }
+  // gnb
+  .gnb {
+    height: 45px;
+    background: @mainColor01;
+    ul {
+      display: flex;
+      list-style: none;
+      padding: 0;
+      li {
+        height: 45px;
+        line-height: 48px;
+        padding: 0 20px;
+        a {
+          color: @subColor_09;
+          text-decoration: none;
+          font-size: 16px;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+  // 즐겨찾기 버튼영역
+  .top_book_mark {
+    top: 12px;
+    right: 28px;
+    z-index: 1;
+    background: @mainColor01;
+    button {
+      color: #fff;
+      font-size: 22px;
+      width: 22px;
+      height: 22px;
+      &:focus {
+        outline: none;
+      }
+      &:first-child {
+        color: #ffed4a;
+      }
+      &:last-child {
+        &:hover {
+          color: @subColor_07;
+        }
+      }
+    }
+  }
+  // 즐겨찾기 배경색
+  .bookmark_bg {
+    right: 0;
+    top: 0;
+    width: 100px;
+    height: 45px;
+    background: linear-gradient(to right, rgba(237, 28, 36, 0.5), #ed1c24);
+  }
+}
+
+// 컬러 변경 버튼
+.color_box_btn {
+  height: 20px;
+  line-height: 20px;
+  width: 20px;
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 3px;
+  }
+}
+
+.vertical_box {
+  margin-top: calc(35px / 2);
+}
+
+.color_btn {
+  height: 20px;
+  width: 20px;
+}
+
+// footer
+.el-footer {
+  display: flex;
+  border-top: 1px solid @subColor_07;
+  font-size: 12px;
+  color: @subColor_05;
+  // 좌측 로고와 카피라이트
+  .footer {
+    display: flex;
+    padding-top: 10px;
+    // 로고
+    h2 {
+      width: 135px;
+      height: 45px;
+      margin-right: 15px;
+      text-indent: -9999rem;
+      overflow: hidden;
+      &.footer_ci_ko {
+        background: url('./image/kkpc_01.png') no-repeat;
+        background-size: 100%;
+      }
+      &.footer_ci_en {
+        background: url('./image/kkpcCI_en_01.png') no-repeat;
+        background-size: 100%;
+      }
+    }
+    // 주소, 전화번호, 카피라이트
+    .footer_copy {
+      p {
+        text-align: left;
+        height: 16px;
+        line-height: 16px;
+        span {
+          position: relative;
+          padding-left: 15px;
+          margin-left: 15px;
+          &::before {
+            content: '';
+            position: absolute;
+            top: 1px;
+            left: 0;
+            border-left: 1px solid @subColor_06;
+            width: 0;
+            height: 10px;
+          }
+        }
+      }
+    }
+  }
+  // 우측 메뉴
+  .info_policy {
+    position: absolute;
+    right: 20px;
+    top: 0;
+    display: flex;
+    height: 30px;
+    padding-top: 10px;
+    button {
+      background: @subColor_06;
+      color: @subColor_09;
+      height: 22px;
+      padding: 0 10px;
+    }
+    .btn_m {
+      margin: 0 8px 0 5px;
+    }
+    // 사이트 링트 셀렉트
+    form {
+      display: flex;
+      p {
+        width: 160px;
+        height: 22px;
+        margin-right: 2px;
+        background: @subColor_09;
+        select {
+          width: 100%;
+          height: 100%;
+          padding: 0 4px;
+          border: 1px solid @subColor_07;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          appearance: none;
+          background: url('./image/icon_arrow_down.png') no-repeat 100% 50%;
+          background-size: 20px;
+          color: @subColor_05;
+          &::-ms-expand {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+//main content
+.home {
+  ul {
+    padding: 0;
+    list-style: none;
+    li {
+      a {
+        width: 100%;
+        display: block;
+        height: 500px;
+      }
+    }
+  }
+}
+
+// 바디에 스크롤바안보이고 스크롤은 가능하게 하는 기능(모든타입적용)
+.body_scroll {
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// header, footer 고정 후 section margin 값(A,C타입)
+.fixed_margin {
+  margin: 100px 0 60px;
+}
+
+.fixed_margin_bottom {
+  margin-bottom: 60px;
+}
+
+// section에서 footer값을 뺀 높이 (A타입)
+.fixed_height {
+  height: calc(100% - 160px);
+}
+
+// 대시보드 아닌 화면에서 높이 47를 더 빼준다(히스토리탭 높이)
+.history_area + div {
+  height: calc(100% - 47px);
+}
+
+// sideber에서 footer값을 뺀 높이 (A타입)
+.fixed_side_height {
+  height: calc(100% - 160px);
+}
+
+// A,B타입만 적용
+// 사이드바가 열렸을때 세션에서 사이드바 넓이 만큼 뺀 값
+.section_width_onSideber {
+  width: calc(100% - 230px);
+}
+
+// 사이드바가 닫혔을때 세션값
+.section_width_offSideber {
+  width: 100%;
+}
+
+// alert msg 출력시 처리
+.alert_msg {
+  color: @subColor_02;
+  font-size: 15px;
+}
+
+// 즐겨찾기 메뉴 스타일
+.bookmark_menu_wrap {
+  right: 0;
+  z-index: 1;
+  height: 100%;
+  .bookmark_menu {
+    // 즐겨찾기 상단 타이틀 및 버튼 스타일
+    .title_box {
+      height: 100%;
+      padding: 0 20px;
+      box-sizing: border-box;
+      .bookmark_title {
+        color: @subColor_09;
+        font-size: 22px;
+        height: 70px;
+        line-height: 70px;
+      }
+      .bookmark_right_btn_box {
+        height: 25px;
+        margin-top: 24px;
+        font-size: 12px;
+        button {
+          color: @subColor_09;
+          border: 1px solid @subColor_09;
+          padding: 0 7px;
+        }
+      }
+    }
+
+    // 즐겨찾기 메뉴(jstree) 스타일
+    .bookmark_menu_box {
+      padding: 0 20px;
+      color: @subColor_09;
+      font-size: 12px;
+    }
+  }
+}
+.bookmark_box_width {
+  width: 300px;
+  position: fixed;
+}
+
+// 사이드바에 보여지는 조직도
+.kkpc_group {
+  margin: 10px;
+  font-size: 12px;
+  background: @subColor_09;
+}
+
+// bold체 밑줄
+.txt_underline {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+// progressbar
+.prog_pos {
+  appearance: none;
+}
+.prog_pos::-webkit-progress-bar {
+  background: #f0f0f0;
+  border-radius: 5px;
+  box-shadow: inset 3px 3px 10px #ccc;
+}
+.prog_pos::-webkit-progress-value {
+  border-radius: 5px;
+  background: rgb(4, 65, 134);
+  background: -webkit-linear-gradient(to right, rgb(33, 126, 233), rgb(4, 65, 134));
+  background: linear-gradient(to right, rgb(33, 126, 233), rgb(4, 65, 134));
+}
+.prog_neg {
+  appearance: none;
+}
+.prog_neg::-webkit-progress-bar {
+  background: #f0f0f0;
+  border-radius: 5px;
+  box-shadow: inset 3px 3px 10px #ccc;
+}
+.prog_neg::-webkit-progress-value {
+  border-radius: 5px;
+  background: rgb(131, 1, 12);
+  background: -webkit-linear-gradient(to right, rgb(224, 54, 77), rgb(131, 1, 12));
+  background: linear-gradient(to right, rgb(224, 54, 77), rgb(131, 1, 12));
+}
+
+.txt_blue {
+  font-size: 12px;
+  font-weight: bold;
+  color: rgb(33, 126, 233);
+}
+.txt_red {
+  font-size: 12px;
+  font-weight: bold;
+  color: rgb(224, 54, 77);
+}
+
+.div_readonly {
+  min-height: 80px;
+  max-height: 80px;
+  overflow-y: auto;
+  background-color: rgba(0, 0, 0, 0.1);
+  color: #212325;
+  opacity: 0.7;
+  cursor: no-drop;
+}
+
+.div_readonly_white {
+  min-height: 80px;
+  max-height: 80px;
+  overflow-y: auto;
+  cursor: no-drop;
+}
+
+.hide-scrollbar {
+  overflow: hidden;
+}

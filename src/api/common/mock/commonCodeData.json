@@ -1,0 +1,104 @@
+{
+  "resData": [
+    {
+      "cmmnCdId": 2,
+      "cmmnCd": "i18n",
+      "cmmnCdName": "i18n",
+      "parentCdId": 1,
+      "parentCd": "",
+      "useYn": "Y",
+      "cmmnCdSort": 1,
+      "cmmnCdDesc": ""
+    },
+    {
+      "cmmnCdId": 13,
+      "cmmnCd": "title",
+      "cmmnCdName": "title",
+      "parentCdId": 6,
+      "parentCd": "",
+      "useYn": "Y",
+      "cmmnCdSort": 9,
+      "cmmnCdDesc": ""
+    },
+    {
+      "cmmnCdId": 12,
+      "cmmnCd": "col",
+      "cmmnCdName": "col",
+      "parentCdId": 5,
+      "parentCd": "error",
+      "useYn": "Y",
+      "cmmnCdSort": 8,
+      "cmmnCdDesc": ""
+    },
+    {
+      "cmmnCdId": 3,
+      "cmmnCd": "msg",
+      "cmmnCdName": "msg",
+      "parentCdId": 2,
+      "parentCd": "i18n",
+      "useYn": "Y",
+      "cmmnCdSort": 2,
+      "cmmnCdDesc": ""
+    },
+    {
+      "cmmnCdId": 4,
+      "cmmnCd": "label",
+      "cmmnCdName": "label",
+      "parentCdId": 2,
+      "parentCd": "i18n",
+      "useYn": "Y",
+      "cmmnCdSort": 3,
+      "cmmnCdDesc": ""
+    },
+    {
+      "cmmnCdId": 29,
+      "cmmnCd": "UPDATE",
+      "cmmnCdName": "UPDATE",
+      "parentCdId": 2,
+      "parentCd": "i18n",
+      "useYn": "Y",
+      "cmmnCdSort": 999,
+      "cmmnCdDesc": ""
+    },
+    {
+      "cmmnCdId": 45,
+      "cmmnCd": "new1114",
+      "cmmnCdName": "new1114",
+      "parentCdId": 2,
+      "parentCd": "i18n",
+      "useYn": "Y",
+      "cmmnCdSort": 999,
+      "cmmnCdDesc": ""
+    },
+    {
+      "cmmnCdId": 11,
+      "cmmnCd": "button",
+      "cmmnCdName": "button",
+      "parentCdId": 4,
+      "parentCd": "label",
+      "useYn": "Y",
+      "cmmnCdSort": 7,
+      "cmmnCdDesc": ""
+    },
+    {
+      "cmmnCdId": 5,
+      "cmmnCd": "error",
+      "cmmnCdName": "error",
+      "parentCdId": 3,
+      "parentCd": "msg",
+      "useYn": "Y",
+      "cmmnCdSort": 4,
+      "cmmnCdDesc": ""
+    },
+    {
+      "cmmnCdId": 7,
+      "cmmnCd": "info",
+      "cmmnCdName": "info",
+      "parentCdId": 3,
+      "parentCd": "msg",
+      "useYn": "Y",
+      "cmmnCdSort": 4,
+      "cmmnCdDesc": "언어 설정"
+    }
+  ]
+}

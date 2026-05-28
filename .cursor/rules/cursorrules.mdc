@@ -1,0 +1,134 @@
+---
+alwaysApply: true
+---
+
+# KKPC Cursor Project Rules
+You must follow all rules below without exception.
+
+## 1. Project Context
+- This is a frontend-only project.
+- The codebase is small and should remain simple and consistent.
+<!-- 한글설명: 프로젝트는 프론트엔드 중심이므로, 불필요한 복잡성보다 일관성과 가독성을 우선합니다. -->
+## 2. Tech Stack
+- Vue.js (TypeScript)
+  <!-- 한글설명: Vue.js(TypeScript) 기반으로 개발한다. -->
+- Functional components only
+  <!-- 한글설명: 함수형 컴포넌트 스타일만 사용한다. -->
+- Hooks-based architecture
+  <!-- 한글설명: 훅 중심 구조를 우선한다. -->
+- No class components
+  <!-- 한글설명: 클래스 컴포넌트는 사용하지 않는다. -->
+
+## 3. General Constraints
+- Do NOT introduce new libraries without explicit instruction.
+  <!-- 한글설명: 명시 지시 없이는 신규 라이브러리를 추가하지 않는다. -->
+- Do NOT refactor unrelated files.
+  <!-- 한글설명: 요청과 무관한 파일 리팩터링은 금지한다. -->
+- Do NOT change existing APIs unless explicitly asked.
+  <!-- 한글설명: 요청 없으면 기존 API 계약을 변경하지 않는다. -->
+- **API modules are strict "retrieve/save only" by default:** In `src/api/**/*.js`, unless the USER explicitly requests otherwise, implement only simple "조회(GET)/저장(POST)" wrappers to the backend and avoid any screen-oriented aggregation/calculation/merge logic.
+  <!-- 한글설명: 사용자 명시 요청 없이는 src/api 아래는 조회(GET)/저장(POST)만 만들고, 화면용 조합/계산/머지 로직은 넣지 않는다. -->
+- Do NOT use paid/proprietary UI components, assets, or plugins. Use only free/open-source components already approved in this project.
+  <!-- 한글설명: 유료/사유 UI 자산 금지, 승인된 오픈소스만 사용한다. -->
+
+## 4. Coding Style
+- Prefer readability over cleverness.
+  <!-- 한글설명: 기교보다 가독성을 우선한다. -->
+- Extract reusable logic into custom hooks.
+  <!-- 한글설명: 재사용 로직은 커스텀 훅으로 분리한다. -->
+- Naming uses camelCase by default (e.g., `btnSearch`).
+  <!-- 한글설명: 기본 네이밍은 camelCase를 사용한다. -->
+- API URL path segments must use camelCase (e.g., `/api/web/master/glUnivMst`, not kebab-case).
+  <!-- 한글설명: API 경로 세그먼트도 camelCase를 유지한다. -->
+- Use `CommonSelectFilter` for select-box UI in program screens; control single/multiple and all-option behavior via props.
+  <!-- 한글설명: 프로그램 화면의 셀렉트 UI는 CommonSelectFilter를 사용한다. -->
+- For container-type elements, names must start with the element-type prefix.
+  <!-- 한글설명: 컨테이너성 요소 이름은 요소 타입 접두어로 시작한다. -->
+- For non-container single-structure elements, name based on the bound column name by default.
+  <!-- 한글설명: 비컨테이너 단일 구조 요소는 바인딩 컬럼명 기반으로 이름을 짓는다. -->
+- Container-type element prefix examples: `div##divEmpSearch`, `table##tblEmpInfo`, `tbody##tbodyEmpList`, `tfoot##tfootEmpInfo`.
+  <!-- 한글설명: 컨테이너 요소 네이밍 예시는 다음 규칙을 따른다. -->
+- `button` follows the container-type element naming rule.
+  <!-- 한글설명: button도 컨테이너 요소 네이밍 규칙을 동일하게 따른다. -->
+- Do not use numeric suffixes such as `##1`, `##2` in `name` or `id`.
+  <!-- 한글설명: name/id에 숫자 접미사(##1, ##2 등)를 사용하지 않는다. -->
+- Each vue program must have a dedicated API that is managed individually. however, APIs may be shared in cases where components such as pop-ups can be considered part of the same program.
+  <!-- 한글설명: Vue 프로그램별 전용 API를 원칙으로 하며, 동일 프로그램 성격(팝업 등)일 때만 공유 가능하다. -->
+- **Prefer shared utilities:** When the same non-trivial logic appears in more than one screen or in both a component and views (e.g. grid checkbox delete, row collection for save), add or extend a function under `src/utils/` rather than copy-pasting identical method bodies. Reuse existing modules (e.g. `gridSavePayload.js` for `applyGridCheckboxSelectionDelete`, `collectGridRowsForSave`). Templates may keep thin imports from `@/utils/gridSavePayload` plus column constants from `tplGridDeleteSupport.js`. Only split into a new file when it keeps concerns clear.
+  <!-- 한글설명: 중복되는 비즈니스 로직은 src/utils 공통 유틸로 통합하고 재사용한다. -->
+- **Grid renderer/checkbox commonization (mandatory):** If two or more screens use similar AG Grid `cellRenderer` logic (e.g. underline-score link, conditional checkbox enable/disable), move it to `src/utils/` (or a dedicated shared module) and use option-based factory functions in each screen. Do not duplicate renderer function bodies per page.
+  <!-- 한글설명: AG Grid cellRenderer(점수 링크, 조건부 체크박스 등)가 2개 이상 화면에서 반복되면 src/utils 공통 팩토리로 분리하고, 화면별 옵션만 넘겨 재사용한다. 페이지마다 동일 렌더러 본문을 복붙하지 않는다. -->
+- **Keep cellRenderer authoring minimal:** Minimize direct `cellRenderer` implementations in pages; whenever possible, handle rendering through shared utility functions/modules.
+  <!-- 한글설명: 페이지에서 cellRenderer 직접 작성은 최소화하고, 가능하면 공통 함수/모듈로 처리한다. -->
+- **API error propagation:** In `src/api/**/*.js`, do **not** chain `.catch(() => {})` (or any empty handler) on `request(...)` promises that return data to screens. Swallowing the rejection resolves the promise as success with `undefined`, so the Vue caller’s `.then` may run with bad data and `.catch` never runs. Let axios errors propagate; handle UX in `@/utils/request` interceptors and, where needed, in the view (e.g. clear grid in `retrieveGrid`’s `.catch`). If an API must map errors, use `.catch((err) => Promise.reject(err))` or rethrow after logging.
+  <!-- 한글설명: API 에러는 삼키지 말고 전파해 화면/인터셉터에서 처리 가능하게 유지한다. -->
+- **Vue page comments:** Master-style pages should include (1) a short HTML comment block **above** `<template>` describing the screen, proxy/error notes, and (2) **inside** the template, section comments for title/actions, search box, and grid (`①` `②` `③` pattern as in `glUnivMst.vue` / `krUnivMst.vue`). In `<script>`, use a module-level block and per-method notes for non-obvious flow.
+  <!-- 한글설명: Vue 페이지는 템플릿 상단/섹션/스크립트 메서드 주석을 구조적으로 포함해야 한다. -->
+- **Comments (AI-written code):** Any code the assistant adds or rewrites must include **detailed comments**: what it does, why, non-obvious behavior, important parameters/return values, and side effects (e.g. store, router, global events). Use file/module-level notes when the change affects flow across functions. Do not leave new logic undocumented.
+  <!-- 한글설명: AI가 작성/수정한 코드는 동작/의도/부작용이 드러나도록 상세 주석을 남긴다. -->
+- **Comments are mandatory (no exceptions):** For every `.vue` file the assistant creates or edits, it MUST add and keep:
+  <!-- 한글설명: Vue 파일은 예외 없이 주석 세트를 유지해야 한다. -->
+  - a file-level HTML comment block above `<template>`,
+    <!-- 한글설명: template 위 파일 설명 주석 -->
+  - template section comments (`①` title/actions, `②` search/filter, `③` main content such as grid/form),
+    <!-- 한글설명: 템플릿 섹션(①②③) 주석 -->
+  - a script module comment, and
+    <!-- 한글설명: script 모듈 설명 주석 -->
+  - method comments for each business method (`retrieve`, `save`, `add`, delete handler, excel handlers, etc.).
+    <!-- 한글설명: 주요 비즈니스 메서드별 주석 -->
+  Missing comments are considered an invalid completion.
+  <!-- 한글설명: 주석 누락 시 완료로 인정하지 않는다. -->
+- **Formatting/line breaks:** Do not compress methods, objects, or templates into single-line blocks. Keep proper line breaks and readable multi-line formatting. Do not write one-line function bodies for page logic.
+  <!-- 한글설명: 한 줄 압축 코드를 지양하고 읽기 쉬운 줄바꿈 형식을 유지한다. -->
+
+
+## 5. Output Rules
+- Always return code as final, ready-to-use snippets.
+  <!-- 한글설명: 결과 코드는 즉시 사용 가능한 최종 형태여야 한다. -->
+- Do not explain unless asked.
+  <!-- 한글설명: 별도 요청이 없으면 장황한 설명을 생략한다. -->
+- **Never upload/commit/push this project to git (or any remote) unless the USER explicitly requests it.**
+  <!-- 한글설명: 사용자 명시 요청 없이는 이 프로젝트를 git에 커밋/푸시/업로드(원격 포함)하지 않는다. -->
+
+
+## 6. Page Creation Rules (Template-Based)
+
+- All pages MUST be created based on existing templates located in `/src/views/web/templete`.
+  <!-- 한글설명: 신규 페이지는 반드시 기존 템플릿 기반으로 만든다. -->
+- Do NOT create new page structures from scratch.
+  <!-- 한글설명: 템플릿을 무시하고 구조를 새로 만들지 않는다. -->
+- Select the closest matching template and extend or modify it as needed.
+  <!-- 한글설명: 가장 유사한 템플릿을 선택해 확장/수정한다. -->
+- Do NOT deviate from the layout, structure, or responsibilities defined by the template.
+  <!-- 한글설명: 템플릿의 레이아웃/역할/책임에서 벗어나지 않는다. -->
+- If no suitable template exists, STOP and ask before proceeding.
+  <!-- 한글설명: 적합한 템플릿이 없으면 진행 전에 반드시 확인 요청한다. -->
+- If the user says to reference a template, the created page MUST include all core features from that template as-is (example: query/add/save/excel download/excel upload in `Template01SingleGrid`). Do not omit features by judgment.
+  <!-- 한글설명: 템플릿 기준 요청 시 핵심 기능을 임의로 생략하지 않는다. -->
+- **Program creation auto-wiring is mandatory:** When creating a new web program page, the assistant MUST also update all required integration files in the same task unless the user explicitly excludes them.
+  <!-- 한글설명: 프로그램 생성 시 라우터/메뉴/API 연결까지 한 번에 반영한다. -->
+- Required auto updates for new program pages:
+  <!-- 한글설명: 신규 프로그램 자동 반영 대상 -->
+  - Add route entry in `src/router/modules/webList.js` (and parent redirect when needed).
+    <!-- 한글설명: webList 라우트/리다이렉트 추가 -->
+  - Add menu entry in `src/api/common/menu.js` so the screen is reachable from menu.
+    <!-- 한글설명: 메뉴 접근 가능하도록 menu.js 항목 추가 -->
+  - Create and connect dedicated API module under `src/api/web/...` and import/use it in the view.
+    <!-- 한글설명: 전용 API 모듈 생성 후 화면과 연결 -->
+  - Keep naming/path consistency across view name, route path/name, API file/function names, and backend table/program name mapping requested by user.
+    <!-- 한글설명: 뷰/라우트/API/테이블명 네이밍 일관성 유지 -->
+- Do not stop after only creating `.vue` files. Consider routing/menu/API linkage as part of "program creation complete."
+  <!-- 한글설명: .vue만 생성하고 종료하지 말고 연동 완료까지 포함한다. -->
+
+
+## 7.Template Protection Rules
+
+- Do NOT modify files inside `/src/views/web/templete` without explicit instruction.
+  <!-- 한글설명: 명시 요청 없으면 템플릿 파일 직접 수정 금지 -->
+- Templates are read-only reference implementations.
+  <!-- 한글설명: 템플릿은 읽기 전용 기준 구현이다. -->
+- Pages may import, extend, or copy templates, but must not alter the originals.
+  <!-- 한글설명: 템플릿은 복사/확장은 가능하지만 원본 변경은 금지 -->
+
+## 8. DO NOT Change Backend
+- Do not modify kkpc-RECRMT_B files

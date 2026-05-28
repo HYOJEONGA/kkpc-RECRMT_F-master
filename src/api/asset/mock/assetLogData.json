@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1,
+    "asset_code_id": "GRE_JS_PMS_PCS_RACK_RACK1",
+    "state": "Warning",
+    "expression": [
+      {
+        "target": "RACK1.CAN_ERR",
+        "formula": "= F and"
+      },
+      {
+        "target": "RACK1.Commend_Current",
+        "formula": "> 100"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "asset_code_id": "GRE_JS_PMS_PCS_RACK_RACK1",
+    "state": "Running",
+    "expression": [
+      {
+        "target": "T.EXPRESSION_STR",
+        "formula": "<= 10"
+      }
+    ]
+  }
+]

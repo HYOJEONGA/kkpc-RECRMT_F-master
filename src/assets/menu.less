@@ -1,0 +1,215 @@
+.el-aside,
+.el-menu,
+.el-menu-item.is-active {
+  background: @subColor_08;
+  border: none;
+  position: relative;
+  // overflow: inherit;
+}
+
+.aside_title {
+  color: @blackColor_02;
+  font-size: 22px;
+  text-align: center;
+  height: 70px;
+  line-height: 70px;
+}
+
+.el-menu-item,
+.el-submenu__title {
+  color: @blackColor_02;
+  background: @subColor_08;
+  height: 40px;
+  line-height: 40px;
+  width: 230px;
+  // width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-wrap: normal;
+  overflow: hidden;
+  &:hover {
+    color: @mainColor01;
+    background: @subColor_08;
+    font-weight: 700;
+  }
+}
+
+.el-submenu__title i {
+  color: @blackColor_02;
+}
+
+.el-menu-item.is-active {
+  color: @mainColor01;
+  font-weight: 700;
+  box-sizing: border-box;
+}
+
+.el-menu-item:focus,
+.el-menu-item:hover {
+  color: @mainColor01;
+}
+
+.el-submenu__title:focus,
+.el-submenu__title:hover {
+  color: @mainColor01;
+}
+
+.el-aside {
+  .el-icon-arrow-left {
+    color: @blackColor_01;
+    position: absolute;
+    top: -60px;
+    right: 10px;
+    z-index: 1;
+    cursor: pointer;
+    font-size: 20px;
+  }
+}
+
+.side_menu_box {
+  position: relative;
+  // 화면 왼쪽 엣지 고정 토글 버튼(공통)
+  .side_edge_toggle_btn {
+    position: fixed;
+    left: 0;
+    top: 54px;
+    z-index: 1200;
+    width: 24px;
+    height: 39px;
+    border: 1px solid @subColor_06;
+    border-left: none;
+    border-radius: 0 6px 6px 0;
+    background: @mainColor02;
+    color: @subColor_09;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .side_edge_toggle_btn.is_open {
+    left: 230px;
+  }
+
+  .side_edge_toggle_btn:hover {
+    opacity: 0.9;
+  }
+
+  .side_menu {
+    // background: @mainColor02;
+    height: 100%;
+  }
+}
+
+.el-submenu.is-opened {
+  .el-submenu__title {
+    background: @subColor_09;
+    border-right: 2px solid @subColor_08;
+    box-sizing: border-box;
+  }
+  .el-menu-item {
+    background: @subColor_09;
+    border-right: 2px solid @subColor_08;
+    box-sizing: border-box;
+  }
+}
+
+.el-submenu {
+  .el-menu-item {
+    height: 40px;
+    line-height: 40px;
+  }
+}
+
+// 사이드바 고정하면서 fixed적용한 부모에 가로값 설정(A,B타입)
+.aside_width {
+  width: 230px;
+}
+
+// 즐겨찾기 메뉴 스타일
+.bookmark_menu_box {
+  right: 0;
+  z-index: 1;
+  height: 100%;
+  .bookmark_menu {
+    // 즐겨찾기 상단 타이틀 및 버튼 스타일
+    .title_box {
+      height: 100%;
+      padding: 0 20px;
+      box-sizing: border-box;
+      .bookmark_title {
+        color: @subColor_09;
+        font-size: 22px;
+        height: 70px;
+        line-height: 70px;
+      }
+      .bookmark_right_btn_box {
+        height: 70px;
+        line-height: 70px;
+        top: 0px;
+        right: 20px;
+        font-size: 12px;
+        button {
+          overflow: hidden;
+          color: @subColor_09;
+          width: 17.5px;
+          -webkit-transition: width 300ms ease;
+          transition: width 300ms ease;
+          &:hover {
+            width: 41px;
+          }
+          &:focus {
+            outline: none;
+          }
+        }
+      }
+    }
+
+    // 즐겨찾기 메뉴(jstree) 스타일
+    .bookmark_menu_box {
+      padding: 0 20px;
+      color: @subColor_09;
+      font-size: 12px;
+      input {
+        color: @mainColor02;
+        height: 20px !important;
+        line-height: 20px !important;
+      }
+    }
+  }
+}
+.bookmark_box_width {
+  width: 300px;
+  position: fixed;
+}
+
+.jstree-anchor {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 150px;
+  .tree_icon_size {
+    width: 16px;
+    height: 16px;
+    margin-right: 0.25rem;
+    margin-top: 3px;
+    font-size: 0.875rem;
+  }
+}
+
+body {
+  #vakata-dnd {
+    color: @subColor_09;
+    font-size: 12px;
+  }
+}
+
+// mss side 조직도 여백
+.select2_custom_style {
+  padding: 0 10px;
+}
+.menuTree_style {
+  padding: 0 10px;
+}

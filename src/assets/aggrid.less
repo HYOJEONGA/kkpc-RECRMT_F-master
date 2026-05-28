@@ -1,0 +1,172 @@
+/* AG-Grid 공통 스타일 (AgGrid.vue에서 이관) */
+
+.ag-grid-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.ag-grid-wrapper .ag-root {
+  width: 100%;
+  height: 100%;
+}
+
+.ag-grid-wrapper .ag-theme-alpine {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+}
+
+.ag-grid-wrapper .ag-root-wrapper {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.ag-grid-wrapper .ag-header {
+  background-color: #f5f5f5 !important;
+}
+
+.ag-grid-wrapper .ag-header-row {
+  background-color: #f5f5f5 !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+}
+
+.ag-grid-wrapper .ag-header-cell {
+  background-color: #f5f5f5 !important;
+  border-right: 1px solid #e0e0e0 !important;
+  font-weight: 500;
+  color: #333;
+}
+
+.ag-grid-wrapper .ag-header-cell-text {
+  display: flex;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100%;
+  color: #333 !important;
+  order: 0;
+}
+
+.ag-grid-wrapper .ag-cell {
+  border-right: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 0 10px;
+}
+
+/* 선택된 행 스타일 (연한 파란색) */
+.ag-grid-wrapper .row-selected,
+.ag-grid-wrapper .ag-row-selected {
+  background-color: #d2e7fe !important;
+}
+
+.ag-grid-wrapper .row-selected .ag-cell,
+.ag-grid-wrapper .ag-row-selected .ag-cell {
+  background-color: #d2e7fe !important;
+}
+
+/* 정렬 표시기 */
+.ag-grid-wrapper .ag-header-cell-sorted {
+  background-color: #f0f0f0 !important;
+}
+
+.ag-grid-wrapper .ag-header-label-icon {
+  display: flex;
+  align-items: center;
+}
+
+/* 헤더 체크박스 숨기기 */
+.ag-grid-wrapper .ag-header-select-all {
+  display: none !important;
+}
+
+/* 핀된 좌측 영역 숨기기 */
+.ag-grid-wrapper .ag-pinned-left-cols-container.ag-hidden {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+}
+
+/* 수평 스크롤바 숨기기 (필요시 제거 가능하지만 기존 유지) */
+.ag-grid-wrapper .ag-body-horizontal-scroll {
+  display: none !important;
+}
+
+/* 선택된 셀 테두리 강조 */
+.ag-grid-wrapper .ag-cell-focus {
+  outline: 2px solid #1976d2 !important;
+  outline-offset: -1px !important;
+}
+
+.ag-grid-wrapper .ag-cell-focus-inner {
+  border: 2px solid #1976d2 !important;
+}
+
+/* 헤더 셀 레이아웃 */
+.ag-grid-wrapper .ag-header-cell-label {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100%;
+}
+
+.ag-grid-wrapper .ag-sort-indicator-container {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  margin-left: 4px;
+  order: 2;
+}
+
+.ag-grid-wrapper .ag-sort-order {
+  display: none !important;
+}
+
+/* Custom Sort Icons */
+.ag-grid-wrapper .ag-sort-ascending-icon.ag-hidden,
+.ag-grid-wrapper .ag-sort-descending-icon.ag-hidden {
+  display: none !important;
+  width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.ag-grid-wrapper .ag-sort-ascending-icon:not(.ag-hidden),
+.ag-grid-wrapper .ag-sort-descending-icon:not(.ag-hidden) {
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-block !important;
+  background-image: none !important;
+  font-size: 0;
+}
+
+.ag-grid-wrapper .ag-sort-ascending-icon:not(.ag-hidden)::before {
+  content: '▲';
+  font-size: 10px;
+  color: #1976d2;
+  font-weight: bold;
+}
+
+.ag-grid-wrapper .ag-sort-descending-icon:not(.ag-hidden)::before {
+  content: '▼';
+  font-size: 10px;
+  color: #1976d2;
+  font-weight: bold;
+}
+
+.ag-grid-wrapper .ag-sort-ascending-icon:not(.ag-hidden) svg,
+.ag-grid-wrapper .ag-sort-descending-icon:not(.ag-hidden) svg {
+  display: none !important;
+}
+
+.ag-grid-wrapper .ag-sort-mixed-icon,
+.ag-grid-wrapper .ag-sort-none-icon {
+  display: none !important;
+}

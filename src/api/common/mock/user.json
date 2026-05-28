@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "user_id": "testuidev",
+    "kor_nm": "개발자",
+    "phone": "01012345678",
+    "password": "testuidev123",
+    "email": "testuidev@gmail.com",
+    "company": "ABACUS",
+    "update_date": "20190603",
+    "update_user_id": "admin"
+  },
+  {
+    "id": 2,
+    "user_id": "testuidev2",
+    "kor_nm": "두번째개발자",
+    "phone": "01011112222",
+    "password": "testuidev123",
+    "email": "abc@gmail.com",
+    "company": "AI",
+    "update_date": "20190604",
+    "update_user_id": "admin"
+  },
+  {
+    "id": 3,
+    "user_id": "testuidev3",
+    "kor_nm": "개발자3",
+    "phone": "01033333333",
+    "password": "testuidev323",
+    "email": "testuidev3@gmail.com",
+    "company": "AIBT",
+    "update_date": "20190503",
+    "update_user_id": "uidev"
+  },
+  {
+    "id": 4,
+    "user_id": "testuidev4",
+    "kor_nm": "네번째개발자",
+    "phone": "01044444444",
+    "password": "testuidev423",
+    "email": "testuidev4@gmail.com",
+    "company": "IOT",
+    "update_date": "20190527",
+    "update_user_id": "uidev"
+  },
+  {
+    "id": 5,
+    "user_id": "testuidev5",
+    "kor_nm": "5번개발자",
+    "phone": "01055555555",
+    "password": "testuidev123",
+    "email": "testuidev5@gmail.com",
+    "company": "ABACUS",
+    "update_date": "20190603",
+    "update_user_id": "admin"
+  },
+  {
+    "id": 6,
+    "user_id": "testuidev6",
+    "kor_nm": "개발자6",
+    "phone": "01066666666",
+    "password": "testuidev123",
+    "email": "abc6@gmail.com",
+    "company": "AI",
+    "update_date": "20190604",
+    "update_user_id": "admin"
+  },
+  {
+    "id": 7,
+    "user_id": "testuidev7",
+    "kor_nm": "럭키세븐",
+    "phone": "01077777777",
+    "password": "testuidev323",
+    "email": "testuidev7@gmail.com",
+    "company": "AIBT",
+    "update_date": "20190505",
+    "update_user_id": "admin"
+  },
+  {
+    "id": 8,
+    "user_id": "testuidev8",
+    "kor_nm": "인피니트",
+    "phone": "01088888888",
+    "password": "testuidev423",
+    "email": "testuidev8@gmail.com",
+    "company": "AIBT",
+    "update_date": "20190527",
+    "update_user_id": "admin"
+  }
+]

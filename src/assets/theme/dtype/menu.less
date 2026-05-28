@@ -1,0 +1,30 @@
+// D Type 사이드바 색상 변경
+.el-aside,
+.el-menu,
+.el-menu-item,
+.el-submenu__title {
+  background: @subColor_08;
+}
+
+.el-submenu.is-opened {
+  .el-submenu__title,
+  .el-menu-item {
+    background: @subColor_09;
+  }
+}
+
+.el-menu-item,
+.el-submenu__title {
+  &:focus,
+  &:hover {
+    color: @subColor_01;
+    background: @subColor_08;
+  }
+}
+
+.el-menu-item {
+  &.is-active {
+    color: @subColor_01;
+    background: @subColor_08;
+  }
+}

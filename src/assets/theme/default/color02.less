@@ -1,0 +1,282 @@
+// 디자인시안 Atype 자유컬러 01
+// main color
+@mainColor01: #ed1c24; //btn_big_01 hover: border and color
+@mainColor02: #666666;
+@mainColor03: #e45d06; // 컨펌팝업,
+// sub color
+@subColor_01: #f46c5e; // 모달팝업, 경고팝업(정보성)
+@subColor_02: #f63440; // 에러팝업
+@subColor_03: #ffb81d; // 경고팝업
+@subColor_04: #47535a; // mobile footer button bg, btn_small_02 hover: bg, btn_small_04 hover: bg, tn-small-03 bg, btn_small_04 border and color
+@subColor_05: #656a76; // 테이블 border-top, 작은버튼 기본 hover: bg, btn_small_02 bg
+@subColor_06: #9ca2a7; // 테이블 tr active bg, btn_big_01 border, btn_small_03 border and color
+@subColor_07: #d4dce4; // 테이블 border, 폼 border
+@subColor_08: #eff3f6; // 테이블 thead bg, 버튼 기본 bg
+@subColor_09: #ffffff;
+
+@blackColor_01: #4e4e4e;
+@blackColor_02: #000000;
+@blackColor_03: #333333;
+@blackColor_04: #1a314a;
+
+.ui_framework_color_type_02 {
+  // header
+  .el-header {
+    .top {
+      background: @blackColor_03;
+      // background: @blackColor_04;
+      h1 {
+        a {
+          width: 150px;
+          height: 24px;
+          &.ci_ko {
+            background: url('../../image/kkpc_02.png') 0 3px no-repeat;
+            background-size: 100%;
+          }
+          &.ci_en {
+            background: url('../../image/kkpcCI_en_03.png') no-repeat;
+            background-size: 100%;
+          }
+          &.pnb_ci {
+            background: url('../..//image/pnb_02.png') 0 3px no-repeat;
+            background-size: 100%;
+          }
+          &.mitsui_ci {
+            background: url('../..//image/mitsui_02.png') 0 3px no-repeat;
+            background-size: 100%;
+          }
+          &.polychem_ci {
+            background: url('../..//image/polychem_02.png') 0 3px no-repeat;
+            background-size: 100%;
+          }
+          &.kt_ci {
+            background: url('../..//image/kt_02.png') 0 3px no-repeat;
+            background-size: 100%;
+          }
+          &.tnl_ci {
+            background: url('../..//image/tnl_02.png') 0 3px no-repeat;
+            background-size: 100%;
+          }
+        }
+      }
+      p {
+        color: @subColor_09;
+      }
+      ul {
+        li {
+          a {
+            color: @subColor_09;
+          }
+          .frame_cbo {
+            color: @subColor_09;
+            background: @blackColor_03;
+            // background: @blackColor_04;
+            -webkit-appearance: menulist;
+            -moz-appearance: menulist;
+            -ms-appearance: menulist;
+            -o-appearance: menulist;
+            appearance: menulist;
+          }
+          &.dashboard_full_icon {
+            div {
+              &:hover {
+                button {
+                  color: @mainColor01;
+                }
+              }
+              button {
+                color: @subColor_09;
+              }
+            }
+          }
+        }
+      }
+      .util {
+        // c타입 즐겨찾기 배경색
+        .font_color_type_02 {
+          color: @subColor_09;
+        }
+        .gnb_bookmark {
+          // button {
+          //   color: @subColor_09;
+          // }
+          .bookmark_star {
+            // color: @subColor_09;
+            &:hover {
+              color: @mainColor01;
+            }
+          }
+        }
+        .bookmark_menu_btn {
+          button {
+            color: @subColor_09;
+            &:hover {
+              color: @mainColor01 !important;
+            }
+          }
+        }
+      }
+    }
+  }
+  // 알람 뱃지
+  .el-badge__content {
+    border: none;
+  }
+  .gnb {
+    background: @mainColor01;
+    // a타입 북마크 배경색
+    .top_book_mark {
+      background: @mainColor01;
+      button {
+        &:last-child {
+          &:hover {
+            color: @blackColor_03;
+          }
+        }
+      }
+    }
+    .bookmark_bg {
+      background: linear-gradient(to right, rgba(249, 164, 10, 0.5), #f9a80a);
+    }
+  }
+  // Ctype 알람 아이콘 추가
+  .el-header {
+    .top {
+      .util li {
+        .el-icon-bell {
+          &::before {
+            color: @subColor_09;
+          }
+        }
+      }
+    }
+  }
+  // 사이드 메뉴 전체 컬러
+  .side_menu_box .side_menu {
+    background: @blackColor_01;
+  }
+  // 사이드 메뉴 타이틀
+  .aside_title {
+    // color: @subColor_09;
+  }
+  .el-aside,
+  .el-menu,
+  .el-menu-item.is-active {
+    // background: @blackColor_01;
+    // border-left: none;
+  }
+  .el-menu-item,
+  .el-submenu__title {
+    color: @subColor_09;
+    background: @blackColor_01;
+  }
+  // 3뎁스 열렸을때
+  .el-submenu.is-opened .el-submenu__title {
+    background: @mainColor02;
+    border-right: none;
+  }
+  .el-submenu.is-opened .el-menu-item {
+    background: @mainColor02;
+    border-right: none;
+  }
+  // 사이드 메뉴 선택 되었을때
+  .el-menu-item.is-active {
+    // font-weight: normal;
+    color: @mainColor01;
+    border-left: none;
+  }
+  // 사이드 메뉴 마우스오버
+  .el-menu-item:hover,
+  .el-submenu__title:hover {
+    // font-weight: normal;
+    color: @mainColor01;
+  }
+  // form
+  // label icon
+  .title_icon {
+    &::before {
+      background: @subColor_01;
+    }
+  }
+  // Ctype
+  // 메뉴 2뎁스 선택시 border-top color
+  .topbar .el-menu {
+    background: @mainColor02;
+    li.el-menu-item-group {
+      &.is-active {
+        // border-top: 1px solid @subColor_01;
+        // background: fade(@blackColor_04, 50%);
+      }
+    }
+  }
+  .topbar_close {
+    background: @mainColor02;
+  }
+  // 푸터
+  // default
+  .el-footer {
+    background: @blackColor_03;
+    color: @subColor_09;
+    border-color: @blackColor_03;
+    .footer {
+      h2 {
+        &.footer_ci_ko {
+          background: url('../../image/kkpc_02.png') no-repeat;
+          background-size: 100%;
+        }
+        &.footer_ci_en {
+          background: url('../../image/kkpcCI_en_03.png') no-repeat;
+          background-size: 100%;
+        }
+      }
+    }
+  }
+  // Ctype
+  .el-header {
+    .top {
+      .util {
+        .gnb_btn button {
+          color: @subColor_09;
+        }
+      }
+    }
+  }
+  .el-footer {
+    .logo_btm {
+      height: 100%;
+      &.footer_ci_ko {
+        background: url('../../image/kkpc_02.png') no-repeat;
+        background-size: 100%;
+      }
+      &.footer_ci_en {
+        background: url('../../image/kkpcCI_en_03.png') no-repeat;
+        background-size: 100%;
+      }
+    }
+    .footer_copy {
+      p {
+        color: @subColor_09;
+      }
+    }
+  }
+  // 탭 선택 시 스타일
+  .tab_active {
+    border-color: @mainColor01;
+    color: @subColor_09;
+    background: @mainColor01;
+
+    &:hover {
+      border-color: @mainColor01;
+      color: @subColor_09;
+      background: @mainColor01;
+    }
+
+    i {
+      color: @subColor_09;
+
+      &:hover {
+        color: @mainColor01;
+      }
+    }
+  }
+}
