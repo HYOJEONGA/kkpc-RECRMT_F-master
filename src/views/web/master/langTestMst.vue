@@ -11,7 +11,7 @@
     <!-- ① 페이지 제목 + 공통 액션 -->
     <div class="flex flex-wrap mb-4">
       <div class="w-full lg:w-1/2 text-left">
-        <h2 class="uiframe_tlt_page">어학시험 등록 마스터</h2>
+        <h2 class="uiframe_tlt_page">어학시험 마스터</h2>
       </div>
       <div class="w-full lg:w-1/2 text-right">
         <button type="button" class="uiframe_btn btn_pg_clr1" @click="retrieveGrid">조회</button>
